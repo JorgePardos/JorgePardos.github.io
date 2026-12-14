@@ -1,968 +1,298 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jorge Pardos Blasco &middot; Computational Chemist</title>
-  <meta name="description" content="Portfolio of Jorge Pardos Blasco, computational chemistry PhD candidate: molecular simulation, QM/MM, and personal software projects.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <style>
-    :root{
-      --bg: oklch(0.16 0.02 250);
-      --bg-soft: oklch(0.185 0.022 250);
-      --elev: oklch(0.205 0.022 250);
-      --elev-2: oklch(0.245 0.026 250);
-      --border: oklch(0.34 0.03 250 / 0.7);
-      --border-soft: oklch(0.34 0.03 250 / 0.35);
-      --text: oklch(0.96 0.006 250);
-      --dim: oklch(0.745 0.02 250);
-      --mute: oklch(0.56 0.02 250);
-      --accent: oklch(0.78 0.125 189);
-      --accent-soft: oklch(0.78 0.125 189 / 0.12);
-      --accent-line: oklch(0.78 0.125 189 / 0.35);
-      --amber: oklch(0.78 0.135 55);
-      --amber-soft: oklch(0.78 0.135 55 / 0.14);
-    }
-    *{box-sizing:border-box;}
-    html,body{margin:0;padding:0;background:var(--bg);}
-    body{
-      font-family:'IBM Plex Sans', system-ui, sans-serif;
-      color:var(--text);
-      -webkit-font-smoothing:antialiased;
-      scroll-behavior:smooth;
-    }
-    h1,h2,h3{font-family:'Space Grotesk', system-ui, sans-serif; margin:0; letter-spacing:-0.01em;}
-    a{color:var(--accent); text-decoration:none;}
-    a:hover{color:var(--amber);}
-    .mono{font-family:'IBM Plex Mono', ui-monospace, monospace;}
-    .eyebrow{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:13px;
-      letter-spacing:0.14em;
-      color:var(--accent);
-      text-transform:uppercase;
-      display:flex; align-items:center; gap:10px;
-    }
-    .eyebrow .num{color:var(--mute);}
-    .section{
-      max-width:1120px;
-      margin:0 auto;
-      padding:96px 32px;
-      position:relative;
-    }
-    .section-tight{padding-top:64px; padding-bottom:64px;}
-    .chip{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:12.5px;
-      color:var(--dim);
-      background:var(--elev-2);
-      border:1px solid var(--border-soft);
-      border-radius:6px;
-      padding:6px 11px;
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      line-height:1.2;
-    }
-    .btn{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:14px;
-      font-weight:500;
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      padding:13px 22px;
-      border-radius:8px;
-      border:1px solid var(--border);
-      transition:border-color .15s ease, background .15s ease, transform .15s ease;
-      white-space:nowrap;
-    }
-    .btn-primary{
-      background:var(--accent);
-      color:oklch(0.16 0.02 250);
-      border-color:var(--accent);
-    }
-    .btn-primary:hover{background:oklch(0.84 0.12 189); color:oklch(0.16 0.02 250); transform:translateY(-1px);}
-    .btn-ghost{
-      background:oklch(1 0 0 / 0.02);
-      color:var(--text);
-    }
-    .btn-ghost:hover{border-color:var(--accent-line); color:var(--text); background:oklch(1 0 0 / 0.045);}
-    .card{
-      background:var(--elev);
-      border:1px solid var(--border-soft);
-      border-radius:14px;
-      padding:28px;
-      transition:border-color .2s ease, transform .2s ease, box-shadow .25s ease;
-    }
-    .card:hover{border-color:var(--border); transform:translateY(-3px); box-shadow:0 16px 32px oklch(0.1 0.01 250 / 0.35);}
-    .hairline{height:1px; background:linear-gradient(90deg, var(--border-soft), transparent);}
-    ::selection{background:var(--accent-soft); color:var(--text);}
-
-    .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);}
-    .reveal.is-visible{opacity:1; transform:translateY(0);}
-    @media (prefers-reduced-motion: reduce){
-      .reveal{opacity:1; transform:none; transition:none;}
-      .card, .hobby-chip, .timeline-dot, .pub-row{transition:none;}
-    }
-
-    .nav-link{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:13px;
-      color:var(--dim);
-      padding:6px 2px;
-      border-bottom:1px solid transparent;
-    }
-    .nav-link:hover{color:var(--text); border-color:var(--accent-line);}
-
-    .hobby-chip{
-      display:flex; align-items:center; gap:10px;
-      background:var(--elev);
-      border:1px solid var(--border-soft);
-      border-radius:11px;
-      padding:12px 16px;
-      transition:border-color .2s ease, transform .2s ease;
-    }
-    .hobby-chip svg{flex:none;}
-    .hobby-chip:hover{border-color:var(--accent-line); transform:translateY(-2px);}
-
-    .chip{transition:border-color .2s ease, color .2s ease;}
-    .chip:hover{border-color:var(--accent-line); color:var(--text);}
-
-    .proj-tag{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:11.5px;
-      color:var(--accent);
-      background:var(--accent-soft);
-      border-radius:5px;
-      padding:4px 8px;
-      letter-spacing:0.02em;
-    }
-
-    .timeline-item{position:relative; padding-left:34px; padding-bottom:44px; border-left:1px solid var(--border-soft);}
-    .timeline-item:last-child{border-color:transparent; padding-bottom:0;}
-    .timeline-dot{
-      position:absolute; left:-6.5px; top:4px;
-      width:12px; height:12px; border-radius:50%;
-      background:var(--bg); border:2px solid var(--accent);
-      transition:box-shadow .25s ease;
-    }
-    .timeline-item:hover .timeline-dot{box-shadow:0 0 0 5px var(--accent-soft);}
-
-    .pub-row{transition:background .2s ease, padding-left .2s ease;}
-    .pub-row:hover{background:oklch(1 0 0 / 0.03); padding-left:10px !important;}
-
-    .grid-auto{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
-      gap:20px;
-    }
-    .grid-auto-2{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
-      gap:20px;
-    }
-
-    .proj-scroll-wrap{position:relative;}
-    .proj-scroll{
-      display:flex;
-      gap:20px;
-      overflow-x:auto;
-      scroll-snap-type:x proximity;
-      padding:4px 2px 16px;
-      scrollbar-width:thin;
-      scrollbar-color:var(--border) transparent;
-      -webkit-mask-image:linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
-      mask-image:linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
-    }
-    .proj-scroll::-webkit-scrollbar{height:6px;}
-    .proj-scroll::-webkit-scrollbar-track{background:transparent;}
-    .proj-scroll::-webkit-scrollbar-thumb{background:var(--border); border-radius:3px;}
-    .proj-scroll::-webkit-scrollbar-thumb:hover{background:var(--accent-line);}
-    .proj-scroll > .card{flex:0 0 clamp(280px, 82vw, 340px); scroll-snap-align:start;}
-    .proj-scroll-btn{
-      position:absolute; top:50%; transform:translateY(-50%);
-      width:38px; height:38px; border-radius:50%; flex:none;
-      display:flex; align-items:center; justify-content:center;
-      background:var(--bg); border:1px solid var(--border-soft); color:var(--text);
-      cursor:pointer; z-index:2;
-      box-shadow:0 10px 24px oklch(0.1 0.01 250 / 0.4);
-      transition:border-color .2s ease, transform .15s ease, opacity .2s ease;
-    }
-    .proj-scroll-btn:hover{border-color:var(--accent-line); transform:translateY(-50%) scale(1.06);}
-    .proj-scroll-btn-left{left:-8px;}
-    .proj-scroll-btn-right{right:-8px;}
-    @media (hover:none), (max-width:680px){.proj-scroll-btn{display:none;}}
-
-    .card-live{
-      border-color:var(--accent-line);
-      box-shadow:0 0 0 1px var(--accent-soft);
-    }
-    .card-live:hover{
-      border-color:var(--accent);
-      box-shadow:0 0 0 1px var(--accent-soft), 0 16px 32px oklch(0.1 0.01 250 / 0.35);
-    }
-
-    .proj-card{display:flex; flex-direction:column;}
-    .proj-card .proj-foot{margin-top:auto; padding-top:18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-    .proj-metric{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber); margin:12px 0 0; line-height:1.5;}
-    .proj-more{
-      font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text);
-      background:oklch(1 0 0 / 0.03); border:1px solid var(--border); border-radius:7px;
-      padding:7px 12px; cursor:pointer; transition:border-color .15s ease, background .15s ease;
-    }
-    .proj-more:hover{border-color:var(--accent-line); background:oklch(1 0 0 / 0.06);}
-    .proj-live{font-family:'IBM Plex Mono', monospace; font-size:12.5px; display:inline-flex; align-items:center; gap:5px; margin-left:auto;}
-    .proj-live.muted{color:var(--mute);}
-    .proj-live.muted:hover{color:var(--text);}
-
-    dialog.proj-dlg{
-      width:min(760px, calc(100% - 32px)); max-height:88vh; padding:0;
-      background:var(--elev); color:var(--text);
-      border:1px solid var(--border); border-radius:16px;
-      box-shadow:0 30px 80px oklch(0.05 0.01 250 / 0.6);
-    }
-    dialog.proj-dlg::backdrop{background:oklch(0.1 0.01 250 / 0.7); backdrop-filter:blur(4px);}
-    .dlg-head{position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 26px; background:var(--elev); border-bottom:1px solid var(--border-soft);}
-    .dlg-close{width:34px; height:34px; border-radius:8px; border:1px solid var(--border-soft); background:transparent; color:var(--dim); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
-    .dlg-close:hover{color:var(--text); border-color:var(--accent-line);}
-    .dlg-body{padding:6px 26px 26px;}
-    .dlg-body h4{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:500; margin:22px 0 8px;}
-    .dlg-body p, .dlg-body li{color:var(--dim); font-size:15px; line-height:1.7; margin:0;}
-    .dlg-body ul{margin:0; padding-left:18px;}
-    .dlg-fig{margin:22px 0 0;}
-    .dlg-fig img{width:100%; height:auto; display:block; background:#fff; border-radius:10px; border:1px solid var(--border-soft);}
-    .dlg-fig figcaption{font-size:13px; color:var(--mute); margin-top:8px; line-height:1.55;}
-    .dlg-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;}
-    .dlg-links .btn{padding:10px 16px; font-size:13px;}
-
-    .skills-grid{display:grid; grid-template-columns:repeat(6, 1fr); gap:20px;}
-    .skills-grid > :nth-child(-n+3){grid-column:span 2;}
-    .skills-grid > :nth-child(n+4){grid-column:span 3;}
-    @media (max-width:900px){.skills-grid{grid-template-columns:1fr;} .skills-grid > *{grid-column:auto !important;}}
-    .grid-2x2{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap:22px 34px;}
-    .small-tool{display:flex; flex-direction:column; gap:6px; padding:16px 18px; border:1px solid var(--border-soft); border-radius:11px; background:var(--bg-soft);}
-
-    .footer-icon{
-      width:40px; height:40px; border-radius:9px;
-      display:flex; align-items:center; justify-content:center;
-      border:1px solid var(--border-soft);
-      color:var(--dim);
-    }
-    .footer-icon:hover{color:var(--text); border-color:var(--accent-line);}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorge Pardos Blasco &middot; Computational Chemist</title>
+<meta name="description" content="Portfolio of Jorge Pardos Blasco, computational chemistry PhD candidate: molecular simulation, QM/MM, and personal software projects.">
+<meta name="theme-color" content="#EEF0F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23C3135A%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700;62..125,900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="Jorge Pardos Blasco, top of page">JPB</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#path">Path</a><a href="#skills">Skills</a><a href="#about">About</a><a class="nav-contact" href="#contact">Contact</a></nav>
+</header>
+<main id="main">
 
-<div style="background:var(--bg); min-height:100%; overflow-x:hidden;">
+<section id="top" class="hero" aria-labelledby="hero-name">
+  <canvas id="enzyme" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 id="hero-name"><span>Jorge</span> <span>Pardos</span> <span class="hl">Blasco</span></h1>
+    <p class="lede">I model how enzymes and catalysts work, and build the software that turns those methods into tools.</p>
+    <div class="row"><a class="btn btn-solid big-btn" href="#work">See my work</a><a class="btn big-btn" href="mailto:jorgepardosblasco@gmail.com">Get in touch</a></div>
+  </div>
+  <div id="space" aria-hidden="true"></div>
+  <nav class="domains" aria-label="Explore">
+    <a class="dom d0" href="#work">My work</a><a class="dom d1" href="#path">My path</a><a class="dom d2" href="#about">About me</a><a class="dom d3" href="#skills">Skills</a><a class="dom d4" href="#contact">Contact</a>
+  </nav>
+  <ul class="facts-strip"><li><b>4</b> papers</li><li><b>2</b> live demos</li><li><b>PhD</b> final stage</li><li><b>Zaragoza</b> Spain</li></ul>
+  <button type="button" id="pause" class="pause" aria-pressed="false">Pause motion</button>
+</section>
 
-  <!-- NAV -->
-  <div style="position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:oklch(0.16 0.02 250 / 0.72); border-bottom:1px solid var(--border-soft);">
-    <div style="max-width:1120px; margin:0 auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
-      <a href="#top" style="display:flex; align-items:center; gap:10px;">
-        <div class="mono" style="width:34px; height:34px; border-radius:8px; background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:500; font-size:13px;">JP</div>
-        <span class="mono" style="font-size:13px; color:var(--dim);">pardos&#8203;.dev</span>
-      </a>
-      <div style="display:flex; align-items:center; gap:26px; flex-wrap:wrap;">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#publications">Publications</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="btn btn-ghost" href="mailto:jorgepardosblasco@gmail.com" style="padding:9px 16px; font-size:12.5px;">Contact</a>
-      </div>
+<section id="work" class="sec" aria-labelledby="work-h">
+  <h2 id="work-h">Things I've built</h2>
+  <div class="bento">
+<article class="card ink w7" data-anim>
+  <div class="visual"><svg class="v-pidex" viewBox="0 0 520 280" aria-hidden="true">
+<defs><radialGradient id="gI2" cx="34%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9B45C4"/><stop offset="1" stop-color="#3B0F52"/></radialGradient><radialGradient id="gN2" cx="34%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#3F66E0"/><stop offset="1" stop-color="#142A80"/></radialGradient></defs>
+<g class="a1"><circle cx="190" cy="125" r="100" class="vdw" stroke="#C58BE0"/><circle cx="190" cy="125" r="62" fill="url(#gI2)"/><text x="190" y="137">I</text></g>
+<g class="a2"><circle cx="340" cy="125" r="82" class="vdw" stroke="#8FA8FF"/><circle cx="340" cy="125" r="38" fill="url(#gN2)"/><text x="340" y="137">N</text></g>
+<rect x="90" y="250" width="340" height="12" rx="6" fill="#fff" opacity=".18"/><rect class="meter" x="90" y="250" width="340" height="12" rx="6" fill="#FF6FA5"/></svg></div>
+  <div class="cap"><span class="tag">Live demo</span><h3>pidex</h3><p>Measures how close two atoms are to forming a bond.</p>
+  <div class="row"><a class="btn btn-solid" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener" aria-label="Try it live: pidex">Try it live</a><button type="button" class="btn" data-dlg="dlg-pidex" aria-haspopup="dialog" aria-label="More about pidex">More</button></div></div>
+</article>
+<article class="card rasp w5" data-anim>
+  <div class="visual"><div class="v-m2i" aria-hidden="true"><div class="sketch"><img src="img/m2i_drawn_molecule.png" alt=""><i></i></div><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h36M28 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="file"><em>.gjf / .inp</em><i style="--w:70%;--d:0.0s"></i><i style="--w:45%;--d:0.25s"></i><i style="--w:90%;--d:0.5s"></i><i style="--w:85%;--d:0.75s"></i><i style="--w:88%;--d:1.0s"></i><i style="--w:80%;--d:1.25s"></i><i style="--w:60%;--d:1.5s"></i></div></div></div>
+  <div class="cap"><span class="tag">Live demo</span><h3>Molecule2input</h3><p>From a sketch of a molecule to a ready-to-run input file.</p>
+  <div class="row"><a class="btn btn-solid" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener" aria-label="Try it live: Molecule2input">Try it live</a><button type="button" class="btn" data-dlg="dlg-m2i" aria-haspopup="dialog" aria-label="More about Molecule2input">More</button></div></div>
+</article>
+<article class="card white w5" data-anim>
+  <div class="visual"><div class="v-gnn"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="edges"><path d="M40 50 110 30 180 70 150 150 70 160 40 50 110 100 180 70M110 30v70l40 50M70 160l40-60"/></g><g class="nodes"><circle cx="40" cy="50" r="16"/><circle cx="110" cy="30" r="13"/><circle cx="180" cy="70" r="18"/><circle cx="150" cy="150" r="14"/><circle cx="70" cy="160" r="17"/><circle cx="110" cy="100" r="22"/></g></svg>
+<div class="bars" role="img" aria-label="Mean absolute error: 4.01 kcal/mol with distance, 3.49 with the Penetration Index"><div><b>4.01</b><i style="--h:100%"></i><span>distance</span></div><div class="win"><b>3.49</b><i style="--h:87%"></i><span>Penetration Index</span></div><p>MAE, kcal/mol</p></div></div></div>
+  <div class="cap"><span class="tag">Machine learning</span><h3>PI-GNN</h3><p>Does a physics-based descriptor help a neural network?</p>
+  <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener" aria-label="GitHub: PI-GNN">GitHub</a><button type="button" class="btn" data-dlg="dlg-pignn" aria-haspopup="dialog" aria-label="More about PI-GNN">More</button></div></div>
+</article>
+<article class="card white w7" data-anim>
+  <div class="visual"><div class="v-fig"><img src="img/adora2a_enrichment.png" alt="ROC curves and early enrichment on the adenosine A2A receptor" loading="lazy"></div></div>
+  <div class="cap"><span class="tag">Case study</span><h3>ADORA2A audit</h3><p>What goes wrong before a virtual screen even starts.</p>
+  <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/ADORA2A" target="_blank" rel="noopener" aria-label="GitHub: ADORA2A audit">GitHub</a><button type="button" class="btn" data-dlg="dlg-adora2a" aria-haspopup="dialog" aria-label="More about ADORA2A audit">More</button></div></div>
+</article>
+<article class="card white w6" data-anim>
+  <div class="visual"><div class="v-hit"><div class="verdict" aria-hidden="true"><span class="mol-name">aspirin</span><span class="flag">PAINS alert</span><span class="keep">keep</span></div><div class="nums"><div><b>8</b>tools</div><div><b>47</b>tests</div><div><b>13</b>decision evals</div></div></div></div>
+  <div class="cap"><span class="tag">MCP server</span><h3>hitlens</h3><p>An alert is not a verdict.</p>
+  <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/hitlens" target="_blank" rel="noopener" aria-label="GitHub: hitlens">GitHub</a><button type="button" class="btn" data-dlg="dlg-hitlens" aria-haspopup="dialog" aria-label="More about hitlens">More</button></div></div>
+</article>
+<article class="card ink w6" data-anim>
+  <div class="visual"><svg class="v-q" viewBox="0 0 400 340" aria-hidden="true"><g transform="translate(200 170)"><g transform="rotate(0)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-0.0s"/></g><g transform="rotate(60)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-1.7s"/></g><g transform="rotate(120)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-3.4s"/></g><circle r="34" class="core"/><text y="9">|&#968;&#10217;</text></g></svg></div>
+  <div class="cap"><span class="tag">In progress</span><h3>Enzyme2Qubits</h3><p>Is quantum computing worth it for a real enzymatic reaction?</p>
+  <div class="row"><button type="button" class="btn" data-dlg="dlg-e2q" aria-haspopup="dialog" aria-label="More about Enzyme2Qubits">More</button></div></div>
+</article>
+  </div>
+  <div class="row more-row"><button type="button" class="btn" data-dlg="d-small" aria-haspopup="dialog">Smaller tools</button><button type="button" class="btn" data-dlg="d-how" aria-haspopup="dialog">How I build software</button></div>
+</section>
+
+<section id="path" class="sec" aria-labelledby="path-h">
+  <h2 id="path-h">My path, as a reaction</h2>
+  <div class="profile" id="profile" data-anim>
+    <svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path id="curve" d="M0,335 L70,335 C130,335 125,235 185,235 C240,235 240,290 300,290 C560,290 640,75 830,75 C900,75 890,365 955,365 L1000,365"/></svg>
+    <span class="ball" id="ball" aria-hidden="true"></span>
+    <button type="button" class="pt exp down" data-dlg="d-bsc" data-x="70" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>BSc Chemistry</b><small>2018</small></span></button><button type="button" class="pt exp down" data-dlg="d-msc" data-x="300" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>MSc Erasmus Mundus</b><small>2021</small></span></button><button type="button" class="pt pub ul" data-dlg="d-joc" data-x="470" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>JOC</b><small>2024</small></span></button><button type="button" class="pt pub dr" data-dlg="d-acs" data-x="570" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>ACS Catal.</b><small>2025</small></span></button><button type="button" class="pt pub ul" data-dlg="d-dalton" data-x="660" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Dalton</b><small>2026</small></span></button><button type="button" class="pt pub dr" data-dlg="d-jms" data-x="730" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>J. Mol. Struct.</b><small>2026</small></span></button><button type="button" class="pt exp up" data-dlg="d-phd" data-x="830" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>PhD</b><small>now</small></span></button><button type="button" class="pt exp down" data-dlg="d-next" data-x="955" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Industry R&amp;D</b><small>next</small></span></button>
+  </div>
+  <div class="pubs"><button type="button" class="pcard acs" data-dlg="d-acs" aria-haspopup="dialog"><span class="yr">2025</span><span class="hook">How a cancer-related enzyme breaks down GTP</span><span class="jr">ACS Catalysis<em>First author</em></span></button><button type="button" class="pcard dalton" data-dlg="d-dalton" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">The Penetration Index</span><span class="jr">Dalton Transactions<em>First author</em></span></button><button type="button" class="pcard joc" data-dlg="d-joc" aria-haspopup="dialog"><span class="yr">2024</span><span class="hook">Fluorinated spirocyclic scaffolds</span><span class="jr">Journal of Organic Chemistry<em>Co-author</em></span></button><button type="button" class="pcard jms" data-dlg="d-jms" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">Strong nonlinear light absorption</span><span class="jr">Journal of Molecular Structure<em>Co-author</em></span></button></div>
+</section>
+
+<section id="skills" class="sec" aria-labelledby="skills-h">
+  <h2 id="skills-h">My periodic table</h2>
+  <div class="legend" role="group" aria-label="Highlight a category"><button type="button" class="leg c0" data-c="0" aria-pressed="false">Simulation</button><button type="button" class="leg c1" data-c="1" aria-pressed="false">ML &amp; cheminformatics</button><button type="button" class="leg c2" data-c="2" aria-pressed="false">AI-assisted</button><button type="button" class="leg c3" data-c="3" aria-pressed="false">Software</button><button type="button" class="leg c4" data-c="4" aria-pressed="false">Infrastructure</button></div>
+  <ul class="ptable"><li class="el c0" data-c="0"><small>1</small><b>Df</b><span>DFT</span></li><li class="el c0" data-c="0"><small>2</small><b>Qm</b><span>QM/MM</span></li><li class="el c0" data-c="0"><small>3</small><b>Qd</b><span>QM/MM/MD</span></li><li class="el c0" data-c="0"><small>4</small><b>Mo</b><span>Molecular dynamics</span></li><li class="el c0" data-c="0"><small>5</small><b>Me</b><span>Metadynamics</span></li><li class="el c0" data-c="0"><small>6</small><b>El</b><span>ELF analysis</span></li><li class="el c0" data-c="0"><small>7</small><b>Ga</b><span>Gaussian</span></li><li class="el c0" data-c="0"><small>8</small><b>Or</b><span>ORCA</span></li><li class="el c0" data-c="0"><small>9</small><b>Qc</b><span>Q-Chem</span></li><li class="el c0" data-c="0"><small>10</small><b>Am</b><span>AMBER</span></li><li class="el c0" data-c="0"><small>11</small><b>Cp</b><span>CP2K</span></li><li class="el c0" data-c="0"><small>12</small><b>Af</b><span>AlphaFold</span></li><li class="el c0" data-c="0"><small>13</small><b>Dm</b><span>DMRG / CASSCF</span></li><li class="el c0" data-c="0"><small>14</small><b>Qu</b><span>Quantum resource estimation</span></li><li class="el c1" data-c="1"><small>15</small><b>Pt</b><span>PyTorch</span></li><li class="el c1" data-c="1"><small>16</small><b>Gr</b><span>Graph neural networks</span></li><li class="el c1" data-c="1"><small>17</small><b>Ro</b><span>ROBERT</span></li><li class="el c1" data-c="1"><small>18</small><b>Md</b><span>Model validation</span></li><li class="el c1" data-c="1"><small>19</small><b>Rd</b><span>RDKit</span></li><li class="el c1" data-c="1"><small>20</small><b>Ce</b><span>ChEMBL</span></li><li class="el c1" data-c="1"><small>21</small><b>Vi</b><span>Virtual screening</span></li><li class="el c1" data-c="1"><small>22</small><b>Ad</b><span>AutoDock Vina</span></li><li class="el c1" data-c="1"><small>23</small><b>Pc</b><span>PubChem</span></li><li class="el c1" data-c="1"><small>24</small><b>Pd</b><span>PDB</span></li><li class="el c1" data-c="1"><small>25</small><b>Up</b><span>UniProt</span></li><li class="el c1" data-c="1"><small>26</small><b>Bd</b><span>BindingDB</span></li><li class="el c2" data-c="2"><small>27</small><b>Cc</b><span>Claude Code</span></li><li class="el c2" data-c="2"><small>28</small><b>An</b><span>Antigravity</span></li><li class="el c2" data-c="2"><small>29</small><b>Cu</b><span>Custom skills &amp; subagents</span></li><li class="el c2" data-c="2"><small>30</small><b>Mc</b><span>MCP servers</span></li><li class="el c2" data-c="2"><small>31</small><b>Ag</b><span>Agent evaluation</span></li><li class="el c2" data-c="2"><small>32</small><b>Ai</b><span>AI code review</span></li><li class="el c3" data-c="3"><small>33</small><b>Py</b><span>Python</span></li><li class="el c3" data-c="3"><small>34</small><b>Fo</b><span>Fortran</span></li><li class="el c3" data-c="3"><small>35</small><b>Np</b><span>NumPy / SciPy</span></li><li class="el c3" data-c="3"><small>36</small><b>Pa</b><span>Pandas</span></li><li class="el c3" data-c="3"><small>37</small><b>Ma</b><span>MDAnalysis</span></li><li class="el c3" data-c="3"><small>38</small><b>Ci</b><span>pytest / CI</span></li><li class="el c3" data-c="3"><small>39</small><b>Wp</b><span>Web apps (Panel, Mol*)</span></li><li class="el c3" data-c="3"><small>40</small><b>Cl</b><span>CLI design</span></li><li class="el c3" data-c="3"><small>41</small><b>Da</b><span>Data pipelines</span></li><li class="el c3" data-c="3"><small>42</small><b>Vs</b><span>Visualization</span></li><li class="el c3" data-c="3"><small>43</small><b>Gg</b><span>Git / GitHub</span></li><li class="el c4" data-c="4"><small>44</small><b>Li</b><span>Linux</span></li><li class="el c4" data-c="4"><small>45</small><b>Hp</b><span>HPC / SLURM</span></li><li class="el c4" data-c="4"><small>46</small><b>Do</b><span>Docker</span></li><li class="el c4" data-c="4"><small>47</small><b>Gh</b><span>GitHub Actions</span></li><li class="el c4" data-c="4"><small>48</small><b>Sc</b><span>Self-hosting (Cloudflare Tunnel)</span></li></ul>
+</section>
+
+<section id="about" class="sec about" aria-labelledby="about-h">
+  <img src="portrait_crop.jpg" alt="Jorge Pardos Blasco" width="700" height="836" loading="lazy">
+  <div>
+    <h2 id="about-h">Chemistry first, code as a tool.</h2>
+    <ul class="headed"><li>Applied ML for chemistry &amp; materials</li><li>Quantum computing for simulation</li><li>Industrial R&amp;D: research that ships as a product</li></ul>
+    <dl class="facts">
+          <div><dt>Based in</dt><dd>Zaragoza, ES</dd></div>
+          <div><dt>Status</dt><dd>PhD, final stage</dd></div>
+          <div><dt>Papers</dt><dd>4 published</dd></div>
+          <div><dt>Languages</dt><dd>ES, EN, FR</dd></div>
+        </dl>
+    <button type="button" class="btn btn-solid" data-dlg="d-about" aria-haspopup="dialog">Read more about me</button>
+  </div>
+</section>
+</main>
+<footer id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Open to industry roles in computational chemistry and molecular modelling, with a growing interest in applied ML, quantum computing and corporate R&amp;D. If any of the above is a fit, I'd like to hear from you.</p>
+    </div>
+    <div class="contact-links">
+      <a class="mail" href="mailto:jorgepardosblasco@gmail.com">jorgepardosblasco@gmail.com</a>
+      <ul class="plain">
+        <li><a href="https://www.linkedin.com/in/jorge-pardos-blasco-253a6a20b" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/JorgePardos" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
     </div>
   </div>
-
-  <!-- HERO -->
-  <div id="top" style="position:relative; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-    <img src="hero_bg.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 30%;">
-    <div style="position:absolute; inset:0; background:linear-gradient(180deg, oklch(0.16 0.02 250 / 0.55) 0%, oklch(0.16 0.02 250 / 0.55) 30%, oklch(0.16 0.02 250 / 0.94) 92%, var(--bg) 100%);"></div>
-    <div style="position:absolute; inset:0; background:linear-gradient(100deg, oklch(0.16 0.02 250 / 0.75) 0%, oklch(0.16 0.02 250 / 0.15) 46%, transparent 68%);"></div>
-
-    <div style="position:relative; max-width:1120px; margin:0 auto; padding:clamp(120px, 26vw, 220px) 32px 72px; width:100%;">
-      <div class="eyebrow" style="margin-bottom:22px;">
-        <span>Computational Chemistry &times; Molecular Simulation</span>
-      </div>
-      <h1 style="font-size:clamp(38px, 6vw, 68px); font-weight:700; line-height:1.04; max-width:880px;">Jorge Pardos&nbsp;Blasco</h1>
-      <p style="font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:clamp(17px, 2.1vw, 22px); color:var(--dim); max-width:640px; margin:20px 0 0; line-height:1.45;">
-        Computational chemist finishing a PhD. I model how enzymes and catalysts work with quantum chemistry and molecular simulation, and build the software that turns those methods into tools other people can use.
-      </p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:34px;">
-        <a class="btn btn-primary" href="mailto:jorgepardosblasco@gmail.com">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
-          Get in touch
-        </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jorge-pardos-blasco-253a6a20b" target="_blank" rel="noopener">
-          LinkedIn
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener" style="border-color:var(--accent-line);" aria-label="Try Molecule2input, a live demo, in a new tab">
-          <img src="m2i-icon.png" alt="" width="16" height="16" style="border-radius:4px; flex:none;">
-          Try Molecule2input
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener" style="border-color:var(--accent-line);" aria-label="Try pidex, a live demo, in a new tab">
-          <svg width="22" height="14" viewBox="0 0 60 34" aria-hidden="true" style="flex:none;">
-            <circle cx="10" cy="17" r="7" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="3"/>
-            <circle cx="50" cy="17" r="7" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="3"/>
-            <line x1="17" y1="17" x2="43" y2="17" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3"/>
-          </svg>
-          Try pidex
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
-        <div class="mono" style="display:flex; align-items:center; gap:8px; color:var(--mute); font-size:13px; padding:0 4px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Zaragoza, Spain
-        </div>
-      </div>
-    </div>
+  <p class="wrap colophon">Jorge Pardos Blasco &middot; Zaragoza, Spain</p>
+</footer>
+<!-- PROJECT DETAIL DIALOGS (content unchanged) -->
+<dialog class="dlg" id="dlg-pidex" aria-labelledby="dlg-pidex-t">
+  <div class="dlg-head"><h3 id="dlg-pidex-t">pidex</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The problem</h4>
+    <p>A distance alone does not tell you how strong a contact is: 2.5&nbsp;&Aring; is a weak contact for O&ndash;H but almost a bond for I&ndash;N. Analysing this across structures, simulations and reactions meant juggling several separate scripts of mine.</p>
+    <h4>What it does</h4>
+    <p>Computes the Penetration Index, which places every interatomic contact on one scale from van der Waals contact (0&nbsp;%) to single bond (100&nbsp;%), using the descriptor I co-developed and published in <em>Dalton Transactions</em> (2026). It works at three levels: single structures and crystals, molecular dynamics with replicas (hydrogen bonds, contacts, solvation, clustering) and QM/MM reaction paths. Every result reports the index next to the distance.</p>
+    <h4>How it is built</h4>
+    <ul><li>Python package with a command line and a web app that share one validated input format.</li><li>Web app with an interactive Mol* 3D viewer: click two atoms and get their index straight away.</li><li>Publication-ready figure styles, full documentation, automated tests and CI on Windows, macOS and Linux.</li><li>Public demo self-hosted with Docker and Cloudflare Tunnel.</li><li>Replaces three earlier tools of mine, including PenIndex and md-interactions.</li></ul>
+    <h4>Status</h4>
+    <p>Paper in preparation; the code goes public on submission.</p>
+    <figure class="dlg-fig"><img src="img/pidex_same_distance.png" alt="Two-panel chart of the Penetration Index for several element pairs at the same distance" loading="lazy"><figcaption>Same distance, different contact: at 2.5&nbsp;&Aring; the index goes from about 10&nbsp;% for O&ndash;H to 75&nbsp;% for I&ndash;N (a), and the distance that means &ldquo;van der Waals contact&rdquo; or &ldquo;bond&rdquo; changes with the element pair (b).</figcaption></figure>
+    <div class="dlg-links"><a class="btn btn-primary" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener">Try the live demo</a><a class="btn" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Read the paper</a></div>
   </div>
-
-  <!-- ABOUT -->
-  <div id="about" class="section" style="position:relative;">
-
-    <div class="eyebrow"><span class="num">01</span><span>&middot; About</span></div>
-    <h2 style="font-size:clamp(28px,3.4vw,40px); font-weight:700; margin-top:14px;">Chemistry first, code as a tool.</h2>
-
-    <div style="display:flex; gap:56px; margin-top:40px; flex-wrap:wrap;">
-      <div style="flex:1 1 420px; min-width:280px;">
-        <p class="reveal" style="font-size:17px; line-height:1.75; color:var(--dim); margin:0;">
-          Computational chemist finishing a PhD, making the jump to an industry R&amp;D role. I use quantum chemistry and molecular simulation (QM/MM, DFT, molecular dynamics, metadynamics) to explain how enzymes and catalysts work and connect a molecule's structure to what it actually does, then use Python to turn that into results other people can use.
-        </p>
-        <p class="reveal" style="font-size:17px; line-height:1.75; color:var(--dim); margin:20px 0 0;">
-          That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next. Along the way I build software that makes these methods usable by others, <a href="#projects" style="color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-line);">two of them with live demos</a>.
-        </p>
-
-        <figure class="reveal" style="margin:26px 0 0; padding:20px 22px; background:var(--elev); border:1px solid var(--border-soft); border-radius:14px;">
-          <svg viewBox="0 0 300 178" role="img" aria-label="A small quantum-mechanical core of bonded atoms at the center, enclosed by a dashed QM/MM boundary and surrounded by a looser shell of classical environment atoms" style="width:100%; max-width:420px; height:auto; display:block; color:var(--mute);">
-            <circle cx="150" cy="90" r="68" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2,4" opacity="0.35"/>
-            <circle cx="105" cy="60" r="2.3" fill="currentColor" opacity="0.55"/>
-            <circle cx="128" cy="36" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="160" cy="32" r="2.4" fill="currentColor" opacity="0.55"/>
-            <circle cx="195" cy="38" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="210" cy="58" r="2.2" fill="currentColor" opacity="0.55"/>
-            <circle cx="215" cy="85" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="210" cy="115" r="2.3" fill="currentColor" opacity="0.55"/>
-            <circle cx="185" cy="138" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="150" cy="145" r="2.2" fill="currentColor" opacity="0.55"/>
-            <circle cx="115" cy="132" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="90" cy="110" r="2.3" fill="currentColor" opacity="0.55"/>
-            <circle cx="85" cy="80" r="2" fill="currentColor" opacity="0.55"/>
-            <circle cx="150" cy="90" r="32" fill="none" stroke="oklch(0.78 0.125 189)" stroke-width="1.4" stroke-dasharray="3,3" opacity="0.85"/>
-            <line x1="150" y1="90" x2="135" y2="77" stroke="oklch(0.78 0.125 189)" stroke-width="1.6"/>
-            <line x1="150" y1="90" x2="165" y2="77" stroke="oklch(0.78 0.125 189)" stroke-width="1.6"/>
-            <line x1="150" y1="90" x2="135" y2="102" stroke="oklch(0.78 0.125 189)" stroke-width="1.6"/>
-            <line x1="150" y1="90" x2="165" y2="102" stroke="oklch(0.78 0.125 189)" stroke-width="1.6"/>
-            <circle cx="135" cy="77" r="3" fill="oklch(0.78 0.125 189)"/>
-            <circle cx="165" cy="77" r="3" fill="oklch(0.78 0.125 189)"/>
-            <circle cx="135" cy="102" r="3" fill="oklch(0.78 0.125 189)"/>
-            <circle cx="165" cy="102" r="3" fill="oklch(0.78 0.125 189)"/>
-            <circle cx="150" cy="90" r="4" fill="oklch(0.78 0.125 189)"/>
-            <text x="95" y="47" font-family="IBM Plex Mono, monospace" font-size="11" fill="oklch(0.78 0.125 189)">QM core</text>
-            <text x="176" y="161" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--mute)" opacity="0.8">MM environment</text>
-          </svg>
-          <figcaption style="font-size:13px; color:var(--mute); margin-top:10px; line-height:1.6;">A quantum-mechanical core (the atoms directly involved in bond-breaking) embedded in a classical molecular-mechanics environment: the QM/MM approach I use to simulate enzymes and catalysts too large to treat fully at the quantum level.</figcaption>
-        </figure>
-
-        <div class="eyebrow" style="color:var(--dim); margin:28px 0 16px;"><span>Where I'm headed</span></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.125 189)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M7.9 8.3 10.2 15M16.1 8.3 13.8 15M8.2 7h7.6"/></svg>
-            <span style="font-size:14px;">Applied ML for chemistry &amp; materials</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.125 189)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6" fill="oklch(0.78 0.125 189)" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg>
-            <span style="font-size:14px;">Quantum computing for simulation</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.125 189)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.5 3 3.8 6 3.8 9a3.8 3.8 0 1 1-7.6 0c0-3 1.3-6 3.8-9Z"/><path d="M9 17.5c-2.5 1-4 2.5-4 4M15 17.5c2.5 1 4 2.5 4 4"/></svg>
-            <span style="font-size:14px;">Industrial R&amp;D: research that ships as a product</span>
-          </div>
-        </div>
-
-        <div class="hairline" style="margin:32px 0 28px;"></div>
-
-        <div class="eyebrow" style="color:var(--dim); margin-bottom:16px;"><span>Beyond the lab</span></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/></svg>
-            <span style="font-size:14px;">Basketball</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21c0-4 1-6 1-9a6 6 0 0 1 12 0c0 3 1 5 1 9"/><path d="M9 5c0-1.5.7-2.5.7-2.5M12 5c0-1.8.8-3 .8-3M15 5c0-1.5-.7-2.5-.7-2.5"/></svg>
-            <span style="font-size:14px;">Cooking</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6.5-12L13 15l2.5-4.5L21 20Z"/><path d="m13 20 2-3.6"/></svg>
-            <span style="font-size:14px;">Hiking</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.3" cy="8.3" r="1.2" fill="oklch(0.78 0.135 55)" stroke="none"/><circle cx="15.7" cy="8.3" r="1.2" fill="oklch(0.78 0.135 55)" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="oklch(0.78 0.135 55)" stroke="none"/><circle cx="8.3" cy="15.7" r="1.2" fill="oklch(0.78 0.135 55)" stroke="none"/><circle cx="15.7" cy="15.7" r="1.2" fill="oklch(0.78 0.135 55)" stroke="none"/></svg>
-            <span style="font-size:14px;">Board games</span>
-          </div>
-          <div class="hobby-chip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="10.8" r="0.9" fill="oklch(0.78 0.135 55)" stroke="none"/><circle cx="17.7" cy="13" r="0.9" fill="oklch(0.78 0.135 55)" stroke="none"/></svg>
-            <span style="font-size:14px;">Video games</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal" style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:22px;">
-        <div style="position:relative; width:230px; height:288px;">
-          <div style="position:absolute; inset:0; border:1px solid var(--accent-line); border-radius:14px; transform:translate(10px,10px);"></div>
-          <img src="portrait_crop.jpg" alt="Jorge Pardos Blasco" style="position:relative; width:230px; height:288px; object-fit:cover; border-radius:14px; border:1px solid var(--border); display:block;">
-          <svg style="position:absolute; top:-9px; left:-9px;" width="20" height="20" viewBox="0 0 20 20"><path d="M0 8V0H8" stroke="oklch(0.78 0.125 189)" stroke-width="2" fill="none"/></svg>
-          <svg style="position:absolute; bottom:-9px; right:-9px;" width="20" height="20" viewBox="0 0 20 20"><path d="M20 12V20H12" stroke="oklch(0.78 0.125 189)" stroke-width="2" fill="none"/></svg>
-        </div>
-        <div class="card" style="width:230px; padding:18px 20px;">
-          <div style="display:flex; flex-direction:column; gap:10px;" class="mono">
-            <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--mute);">Based in</span><span>Zaragoza, ES</span></div>
-            <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--mute);">Status</span><span>PhD, final stage</span></div>
-            <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--mute);">Papers</span><span>4 published</span></div>
-            <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:var(--mute);">Languages</span><span>ES &middot; EN &middot; FR</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+</dialog>
+<dialog class="dlg" id="dlg-m2i" aria-labelledby="dlg-m2i-t">
+  <div class="dlg-head"><h3 id="dlg-m2i-t">Molecule2input</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The problem</h4>
+    <p>Setting up a quantum chemistry calculation from a drawn molecule means redrawing it, building 3D coordinates and checking stereochemistry, charge and spin by hand: a slow, error-prone step every computational chemist knows.</p>
+    <h4>What it does</h4>
+    <p>Takes a photo, a ChemDraw sketch or a typed structure and returns a ready-to-run input file for Gaussian or ORCA, through a web app that needs no coding.</p>
+    <h4>How it is built</h4>
+    <ul><li>A pretrained image-to-structure model (DECIMER, MolScribe) reads the picture.</li><li>Deterministic RDKit logic then handles stereochemistry (CIP), charge and spin assignment and 3D embedding.</li><li>An explicit human check sits at the one step where the model can be wrong, such as stereocentres: the model proposes, the chemist confirms.</li></ul>
+    <figure class="dlg-fig"><img src="img/m2i_drawn_molecule.png" alt="Hand-drawn molecule with a stereocentre" loading="lazy"><figcaption>Example input: a drawn molecule with a stereocentre, the kind of detail the verification step is there to confirm.</figcaption></figure>
+    <div class="dlg-links"><a class="btn btn-primary" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener">Try the live demo</a></div>
   </div>
-
-  <!-- SKILLS -->
-  <div id="skills" class="section section-tight">
-    <div class="eyebrow"><span class="num">02</span><span>&middot; Skills</span></div>
-    <h2 style="font-size:clamp(28px,3.4vw,40px); font-weight:700; margin-top:14px;">Technical skills</h2>
-
-    <div class="skills-grid" style="margin-top:36px;">
-      <div class="card reveal">
-        <h3 style="font-size:15px; color:var(--accent);" class="mono">Simulation &amp; Quantum Chemistry</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
-          <span class="chip">DFT</span><span class="chip">QM/MM</span><span class="chip">QM/MM/MD</span><span class="chip">Molecular dynamics</span><span class="chip">Metadynamics</span><span class="chip">ELF analysis</span><span class="chip">Gaussian</span><span class="chip">ORCA</span><span class="chip">Q-Chem</span><span class="chip">AMBER</span><span class="chip">CP2K</span><span class="chip">AlphaFold</span><span class="chip">DMRG / CASSCF</span><span class="chip">Quantum resource estimation</span>
-        </div>
-      </div>
-      <div class="card reveal" style="transition-delay:60ms;">
-        <h3 style="font-size:15px; color:var(--accent);" class="mono">Machine Learning &amp; Cheminformatics</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
-          <span class="chip">PyTorch</span><span class="chip">Graph neural networks</span><span class="chip">ROBERT</span><span class="chip">Model validation</span><span class="chip">RDKit</span><span class="chip">ChEMBL</span><span class="chip">Virtual screening</span><span class="chip">AutoDock Vina</span><span class="chip">PubChem</span><span class="chip">PDB</span><span class="chip">UniProt</span><span class="chip">BindingDB</span>
-        </div>
-      </div>
-      <div class="card reveal" style="transition-delay:120ms;">
-        <h3 style="font-size:15px; color:var(--accent);" class="mono">AI-Assisted Development</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
-          <span class="chip">Claude Code</span><span class="chip">Antigravity</span><span class="chip">Custom skills &amp; subagents</span><span class="chip">MCP servers</span><span class="chip">Agent evaluation</span><span class="chip">AI code review</span>
-        </div>
-      </div>
-      <div class="card reveal" style="transition-delay:180ms;">
-        <h3 style="font-size:15px; color:var(--accent);" class="mono">Programming &amp; Software</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
-          <span class="chip">Python</span><span class="chip">Fortran</span><span class="chip">NumPy / SciPy</span><span class="chip">Pandas</span><span class="chip">MDAnalysis</span><span class="chip">pytest / CI</span><span class="chip">Web apps (Panel, Mol*)</span><span class="chip">CLI design</span><span class="chip">Data pipelines</span><span class="chip">Visualization</span><span class="chip">Git / GitHub</span>
-        </div>
-      </div>
-      <div class="card reveal" style="transition-delay:240ms;">
-        <h3 style="font-size:15px; color:var(--accent);" class="mono">Infrastructure</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
-          <span class="chip">Linux</span><span class="chip">HPC / SLURM</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Self-hosting (Cloudflare Tunnel)</span>
-        </div>
-      </div>
-    </div>
+</dialog>
+<dialog class="dlg" id="dlg-pignn" aria-labelledby="dlg-pignn-t">
+  <div class="dlg-head"><h3 id="dlg-pignn-t">PI-GNN</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The question</h4>
+    <p>Does a physics-based descriptor, the Penetration Index behind pidex, help a graph neural network predict non-covalent interaction energies better than raw interatomic distances, especially on interaction types it has never seen?</p>
+    <h4>What I did</h4>
+    <p>Trained a small PyTorch GNN on 1,170 DFT single-point energies across five interaction families (halogen, chalcogen, pnictogen, tetrel and hydrogen bonds), comparing the index and the distance as the edge feature. Testing left out one electrophile at a time, to measure generalisation to unseen cases.</p>
+    <h4>Result</h4>
+    <p>Mean absolute error of 3.49 kcal/mol with the index versus 4.01 kcal/mol with distance, with the index-based model better in 69&nbsp;% of the held-out tests.</p>
+    <figure class="dlg-fig"><img src="img/pignn_mae_by_family.png" alt="Bar chart of held-out test error by interaction family, distance versus Penetration Index" loading="lazy"><figcaption>Held-out test error by interaction family: distance only (grey) versus the Penetration Index only (blue).</figcaption></figure>
+    <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener">View on GitHub</a></div>
   </div>
-
-  <!-- PROJECTS -->
-  <div id="projects" class="section section-tight">
-    <div class="eyebrow"><span class="num">03</span><span>&middot; Projects</span></div>
-    <h2 style="font-size:clamp(28px,3.4vw,40px); font-weight:700; margin-top:14px;">Things I've built</h2>
-    <p style="color:var(--mute); font-size:15px; margin-top:12px; max-width:620px;">Tools that grew out of my research, two of them with live demos you can try now. Open <span class="mono" style="color:var(--dim);">Details</span> for the problem, the approach and the results.</p>
-
-    <div class="proj-scroll-wrap reveal" style="margin-top:36px;">
-      <button type="button" class="proj-scroll-btn proj-scroll-btn-left" aria-label="Scroll projects left">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
-      </button>
-      <div class="proj-scroll" id="projScroll">
-
-      <div class="card proj-card card-live">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <svg width="34" height="20" viewBox="0 0 60 34" aria-hidden="true" style="color:var(--mute); flex:none;">
-              <circle cx="10" cy="17" r="7" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="2"/>
-              <circle cx="50" cy="17" r="7" fill="none" stroke="oklch(0.78 0.135 55)" stroke-width="2"/>
-              <line x1="17" y1="17" x2="43" y2="17" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-              <line x1="17" y1="10" x2="17" y2="24" stroke="currentColor" stroke-width="1"/>
-              <line x1="43" y1="10" x2="43" y2="24" stroke="currentColor" stroke-width="1"/>
-            </svg>
-            <h3 style="font-size:19px;">pidex</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--accent-soft); color:var(--accent);">Live demo</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">Measures how close two atoms are to forming a bond, in a single structure, a whole simulation or a reaction path.</p>
-        <p class="proj-metric">Built on my Dalton Trans. 2026 descriptor &middot; 3D web app</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">MDAnalysis</span><span class="proj-tag">Mol*</span><span class="proj-tag">Web app</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-pidex" aria-haspopup="dialog">Details</button>
-          <a class="proj-live" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener">Try it live <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="card proj-card card-live">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="m2i-icon.png" alt="" width="22" height="22" style="border-radius:5px; flex:none;">
-            <h3 style="font-size:19px;">Molecule2input</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--accent-soft); color:var(--accent);">Live demo</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">From a sketch, photo or typed structure of a molecule to a ready-to-run Gaussian or ORCA input file.</p>
-        <p class="proj-metric">AI recognition + human check where it matters</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">RDKit</span><span class="proj-tag">Web app</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-m2i" aria-haspopup="dialog">Details</button>
-          <a class="proj-live" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener">Try it live <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="card proj-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true" style="flex:none;">
-              <g stroke="var(--mute)" stroke-width="1.3"><path d="M5 5 12 11 19 5M12 11v7M5 5h14"/></g>
-              <circle cx="5" cy="5" r="3" fill="oklch(0.78 0.125 189)"/><circle cx="19" cy="5" r="3" fill="oklch(0.78 0.125 189)"/>
-              <circle cx="12" cy="11" r="3" fill="oklch(0.78 0.135 55)"/><circle cx="12" cy="18.5" r="2.5" fill="oklch(0.78 0.125 189)"/>
-            </svg>
-            <h3 style="font-size:19px;">PI-GNN</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--amber-soft); color:var(--amber);">builds on pidex</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">Does a physics-based descriptor help a neural network predict interaction energies better than raw distances?</p>
-        <p class="proj-metric">1,170 DFT energies &middot; MAE 3.49 vs 4.01 kcal/mol</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">PyTorch</span><span class="proj-tag">GNN</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-pignn" aria-haspopup="dialog">Details</button>
-          <a class="proj-live muted" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-
-      <div class="card proj-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true" style="flex:none;">
-              <g fill="none" stroke="var(--mute)" stroke-width="1.3"><path d="M3 18 9 4l5 9 3-5 4 10z"/></g>
-              <circle cx="9" cy="4" r="2.5" fill="oklch(0.78 0.135 55)"/><circle cx="14" cy="13" r="2.5" fill="oklch(0.78 0.125 189)"/><circle cx="17" cy="8" r="2.5" fill="oklch(0.78 0.125 189)"/>
-            </svg>
-            <h3 style="font-size:19px;">ADORA2A audit</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--amber-soft); color:var(--amber);">case study</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">What goes wrong before a virtual screen even starts: choosing the receptor structure, curating bioactivity data and building fair decoys, tested on the adenosine A<sub>2A</sub> receptor.</p>
-        <p class="proj-metric">Structure audit &middot; ChEMBL curation &middot; docking vs ligand-based</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">RDKit</span><span class="proj-tag">AutoDock Vina</span><span class="proj-tag">ChEMBL</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-adora2a" aria-haspopup="dialog">Details</button>
-          <a class="proj-live muted" href="https://github.com/JorgePardos/ADORA2A" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="card proj-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true" style="flex:none;">
-              <circle cx="10" cy="10" r="6.5" fill="none" stroke="oklch(0.78 0.125 189)" stroke-width="1.8"/>
-              <line x1="15" y1="15" x2="21" y2="20" stroke="oklch(0.78 0.135 55)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M7 10.5l2 2 4-4.5" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 style="font-size:19px;">hitlens</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--amber-soft); color:var(--amber);">MCP server</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">Cheminformatics tools for AI agents that return a decision-ready answer, not a raw list, so that an alert is not mistaken for a verdict.</p>
-        <p class="proj-metric">8 tools &middot; 47 tests &middot; 13 decision evals</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">MCP</span><span class="proj-tag">RDKit</span><span class="proj-tag">ChEMBL</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-hitlens" aria-haspopup="dialog">Details</button>
-          <a class="proj-live muted" href="https://github.com/JorgePardos/hitlens" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-        </div>
-      </div>
-      <div class="card proj-card">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true" style="flex:none;">
-              <circle cx="12" cy="11" r="9" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-              <circle cx="12" cy="11" r="3" fill="oklch(0.78 0.135 55)"/>
-              <circle cx="12" cy="2" r="1.8" fill="oklch(0.78 0.125 189)"/><circle cx="20" cy="15.5" r="1.8" fill="oklch(0.78 0.125 189)"/><circle cx="4" cy="15.5" r="1.8" fill="oklch(0.78 0.125 189)"/>
-            </svg>
-            <h3 style="font-size:19px;">Enzyme2Qubits</h3>
-          </div>
-          <span class="proj-tag" style="background:var(--amber-soft); color:var(--amber);">in progress</span>
-        </div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.65; margin:12px 0 0;">Is quantum computing worth it for a real enzymatic reaction? A feasibility study that prices the electronic part of a QM/MM barrier, classically and on a quantum computer.</p>
-        <p class="proj-metric">Active spaces &middot; DMRG &middot; fault-tolerant resource estimates</p>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;"><span class="proj-tag">Python</span><span class="proj-tag">PySCF</span><span class="proj-tag">DMRG</span><span class="proj-tag">pytket</span></div>
-        <div class="proj-foot">
-          <button type="button" class="proj-more" data-dlg="dlg-e2q" aria-haspopup="dialog">Details</button>
-          <span class="proj-live muted" style="cursor:default;">Private repository</span>
-        </div>
-      </div>
-
-      </div>
-      <button type="button" class="proj-scroll-btn proj-scroll-btn-right" aria-label="Scroll projects right">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-      </button>
-    </div>
-
-    <div class="eyebrow reveal" style="color:var(--dim); margin:34px 0 14px;"><span>Smaller tools</span></div>
-    <div class="grid-auto-2 reveal">
-      <div class="small-tool">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><span class="mono" style="font-size:14px; color:var(--text);">frame_extractor</span><span class="proj-tag">MDAnalysis</span><span class="proj-tag">ParmEd</span></div>
-        <span style="color:var(--dim); font-size:14px; line-height:1.6;">Pulls specific frames or ranges out of MD trajectories, replicating a common AMBER workflow.</span>
-      </div>
-      <div class="small-tool">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><span class="mono" style="font-size:14px; color:var(--text);">SugarPuckering</span><span class="proj-tag" style="background:var(--amber-soft); color:var(--amber);">in progress</span><span class="proj-tag">mdtraj</span></div>
-        <span style="color:var(--dim); font-size:14px; line-height:1.6;">Tracks the 3D shape of sugar rings across structures and simulations, with the specialised plots this analysis needs.</span>
-      </div>
-    </div>
-
-    <!-- HOW I BUILD -->
-    <div class="card reveal" style="margin-top:34px;">
-      <div class="eyebrow"><span>How I build software</span></div>
-      <div class="grid-2x2" style="margin-top:20px;">
-        <div>
-          <h3 style="font-size:16px;">AI-assisted, human-directed</h3>
-          <p style="color:var(--dim); font-size:14px; line-height:1.65; margin:8px 0 0;">I build with Claude Code and Antigravity, with my own skills and subagents for recurring tasks. The AI writes much of the code; the scientific design and the call on what is correct are mine.</p>
-        </div>
-        <div>
-          <h3 style="font-size:16px;">Checked against real chemistry</h3>
-          <p style="color:var(--dim); font-size:14px; line-height:1.65; margin:8px 0 0;">Results are compared with published data and reference calculations, and every tool states its assumptions and which outputs are still experimental.</p>
-        </div>
-        <div>
-          <h3 style="font-size:16px;">Tested and reproducible</h3>
-          <p style="color:var(--dim); font-size:14px; line-height:1.65; margin:8px 0 0;">Inputs are validated before anything runs, and automated tests run on every change across Windows, macOS and Linux.</p>
-        </div>
-        <div>
-          <h3 style="font-size:16px;">Reviewed before it ships</h3>
-          <p style="color:var(--dim); font-size:14px; line-height:1.65; margin:8px 0 0;">In larger projects like pidex, each milestone gets an independent code review, and I sign it off only once the findings are fixed.</p>
-        </div>
-      </div>
-    </div>
+</dialog>
+<dialog class="dlg" id="dlg-adora2a" aria-labelledby="dlg-adora2a-t">
+  <div class="dlg-head"><h3 id="dlg-adora2a-t">ADORA2A audit</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The problem</h4>
+    <p>Virtual screens often fail later because of choices made at the start: docking into a receptor conformation or construct that does not suit the question, pooling bioactivity measurements that are not comparable, testing against decoys that are easy to tell apart by size and polarity alone, and judging success with metrics that hide poor early enrichment.</p>
+    <h4>What I did</h4>
+    <p>Used the human adenosine A<sub>2</sub><sub>A</sub> receptor as a worked case and audited each step: every A<sub>2A</sub> structure in the PDB (state, construct, mutations in the pocket, sodium ion, ordered waters), ChEMBL bioactivity curation that keeps assay provenance, property-matched decoys with a leakage test, and a retrospective benchmark that compares simple similarity, 3D shape and AutoDock Vina docking into dry and crystallographically hydrated receptors.</p>
+    <h4>What came out</h4>
+    <ul><li>Most structures use a thermostabilised construct with mutations inside the binding pocket, including the highest-resolution ones, so &ldquo;best resolution&rdquo; is a poor selection rule.</li><li>Keeping the ordered waters fixes cognate redocking, but does not make docking competitive: plain 2D similarity to a known ligand recovered far more actives early.</li><li>Docking scores did not track experimental affinity, and a blind PAINS filter would have removed clinical-stage antagonists.</li></ul>
+    <h4>How it is built</h4>
+    <p>Python package with a deterministic command-line pipeline, an executed notebook, written reports, unit tests and linting. Bootstrap confidence intervals and early-enrichment metrics (EF, BEDROC) are implemented from scratch and tested.</p>
+    <figure class="dlg-fig"><img src="img/adora2a_enrichment.png" alt="ROC curves and early-enrichment comparison of screening methods" loading="lazy"><figcaption>Same screen, two views: global ROC curves (left) rank methods close together, while early enrichment (right) separates them clearly.</figcaption></figure>
+    <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/ADORA2A" target="_blank" rel="noopener">View on GitHub</a></div>
   </div>
+</dialog>
+<dialog class="dlg" id="dlg-hitlens" aria-labelledby="dlg-hitlens-t">
+  <div class="dlg-head"><h3 id="dlg-hitlens-t">hitlens</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The problem</h4>
+    <p>There are dozens of chemistry servers for AI agents (MCP), but most simply wrap an API into many thin tools, so the agent has to chain calls and stitch the answer together. Worse, a substructure alert becomes a verdict: an agent that sees &ldquo;PAINS&rdquo; discards the compound, even though aspirin and paracetamol also trigger filters.</p>
+    <h4>What it does</h4>
+    <p>Eight tools shaped around medicinal-chemistry questions instead of around APIs. One call profiles a molecule (normalised structure, properties, rules, interpreted alerts); others triage a list of hits, find analogues, pick a diverse subset, explain what an alert actually measures, and pull bioactivity from ChEMBL and PubChem. Every alert says what it measures, where it comes from and what would confirm it; every external datum carries its source identifier.</p>
+    <h4>How it is built</h4>
+    <ul><li>Structures are normalised first, so a salt and its free acid count as one compound.</li><li>Pure chemistry layer, independent of MCP, so it is testable offline; network calls are cached and fail honestly instead of being filled in from memory.</li><li>47 unit and integration tests (through a real MCP client) and CI on GitHub Actions.</li><li>An <code>evals/</code> suite of 13 decision scenarios checks that the output leads an agent to the right decision, not just that the code runs. The founding case is not discarding aspirin.</li></ul>
+    <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/hitlens" target="_blank" rel="noopener">View on GitHub</a></div>
+  </div>
+</dialog>
+<dialog class="dlg" id="dlg-e2q" aria-labelledby="dlg-e2q-t">
+  <div class="dlg-head"><h3 id="dlg-e2q-t">Enzyme2Qubits</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The question</h4>
+    <p>How much does it cost, classically and on a quantum computer, to compute the electronic part of an enzymatic reaction barrier (and of the selectivity between two competing pathways) to chemical accuracy? Is that the error that dominates, and what can already be run today?</p>
+    <h4>Approach</h4>
+    <p>Starting from free-energy QM/MM reaction paths of a glycosyltransferase with two competing pathways, the project extracts cluster models of reactant, transition state and product, selects active spaces automatically, computes classical references (CASSCF, NEVPT2, DMRG) and their cost, builds the active-space Hamiltonian and its factorisations, and estimates fault-tolerant resources for phase estimation. A minimal fragment is then run on a quantum emulator.</p>
+    <h4>Status</h4>
+    <p>In development. The cluster extraction, QM/MM-embedded energies and geometry relaxation are in place, and the classical active-space and DMRG references are under way. The enzyme system comes from an unpublished study, so the repository is private and no mechanistic results are shown here.</p>
+  </div>
+</dialog>
 
-  <!-- PUBLICATIONS -->
-  <div id="publications" class="section section-tight">
-    <div class="eyebrow"><span class="num">04</span><span>&middot; Publications</span></div>
-    <h2 style="font-size:clamp(28px,3.4vw,40px); font-weight:700; margin-top:14px;">Publications</h2>
 
-    <div class="reveal" style="margin-top:28px;">
-      <svg viewBox="0 0 300 54" role="img" aria-label="Timeline of four publications from 2024 to 2026: one in 2024, one in 2025, and two in 2026" style="width:100%; max-width:320px; height:auto; display:block; color:var(--mute);">
-        <line x1="10" y1="34" x2="290" y2="34" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-        <circle cx="40" cy="34" r="5" fill="oklch(0.78 0.125 189)"><title>J. Org. Chem., 2024</title></circle>
-        <circle cx="150" cy="34" r="5" fill="oklch(0.78 0.125 189)"><title>ACS Catalysis, 2025</title></circle>
-        <circle cx="260" cy="34" r="5" fill="oklch(0.78 0.125 189)"><title>Dalton Transactions, 2026</title></circle>
-        <circle cx="260" cy="17" r="5" fill="oklch(0.78 0.125 189)"><title>Journal of Molecular Structure, 2026</title></circle>
-        <line x1="260" y1="22" x2="260" y2="29" stroke="oklch(0.78 0.125 189)" stroke-width="1.5"/>
-        <text x="40" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--mute)">2024</text>
-        <text x="150" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--mute)">2025</text>
-        <text x="260" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--mute)">2026</text>
-      </svg>
-    </div>
-
-    <div style="display:flex; flex-direction:column; margin-top:12px;">
-
-      <a class="pub-row reveal" href="https://doi.org/10.1021/acscatal.5c00719" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 4px; border-bottom:1px solid var(--border-soft); color:var(--text);">
-        <div>
-          <div style="font-size:16px; font-weight:600; line-height:1.4;">Mechanistic Insights into GTP Hydrolysis by the RhoA Protein: Catalytic Impact of Glutamine Tautomerism</div>
-          <div style="font-size:14px; color:var(--dim); margin-top:6px; line-height:1.55;">How a cancer-related enzyme breaks down GTP, settled with QM/MM free-energy simulations that match the measured rate.</div>
-          <div class="mono" style="font-size:12px; color:var(--mute); margin-top:8px;">Pardos, J. <em>et al.</em> &middot; ACS Catalysis &middot; 2025, 15(6), 4415&ndash;4428</div>
-        </div>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--mute);"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-
-      <a class="pub-row reveal" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 4px; border-bottom:1px solid var(--border-soft); color:var(--text);">
-        <div>
-          <div style="font-size:16px; font-weight:600; line-height:1.4;">Beyond bond distances: a purely geometrical descriptor correlating with covalency-related bonding terms</div>
-          <div style="font-size:14px; color:var(--dim); margin-top:6px; line-height:1.55;">Introduces the Penetration Index, a cheap geometric measure that tracks how covalent an interaction is. The basis of pidex.</div>
-          <div class="mono" style="font-size:12px; color:var(--mute); margin-top:8px;">Pardos, J.; Gonzalo, J.; Merino, P.; Echeverr&iacute;a, J. &middot; Dalton Transactions &middot; 2026, 55(9), 3967&ndash;3974</div>
-        </div>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--mute);"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-
-      <a class="pub-row reveal" href="https://doi.org/10.1021/acs.joc.4c01839" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 4px; border-bottom:1px solid var(--border-soft); color:var(--text);">
-        <div>
-          <div style="font-size:16px; font-weight:600; line-height:1.4;">Asymmetric Remote Aldol Cyclization Reaction to Synthesize Trifluoromethylated Heterospirocyclic Frameworks</div>
-          <div style="font-size:14px; color:var(--dim); margin-top:6px; line-height:1.55;">A new asymmetric route to fluorinated spirocyclic scaffolds, a structural motif of interest in drug discovery.</div>
-          <div class="mono" style="font-size:12px; color:var(--mute); margin-top:8px;">Trujillo-Sierra, J. <em>et al.</em> (incl. Pardos, J.) &middot; Journal of Organic Chemistry &middot; 2024, 89(18), 13654&ndash;13660</div>
-        </div>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--mute);"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-
-      <a class="pub-row reveal" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 4px; color:var(--text);">
-        <div>
-          <div style="font-size:16px; font-weight:600; line-height:1.4;">Synthesis, characterization, computational study and nonlinear absorption properties of 4-(2-aminomethyl)pyridinium dipicrate</div>
-          <div style="font-size:14px; color:var(--dim); margin-top:6px; line-height:1.55;">An organic salt with strong nonlinear light absorption, of interest for laser protection, explained through its electronic structure.</div>
-          <div class="mono" style="font-size:12px; color:var(--mute); margin-top:8px;">Sultana, S. <em>et al.</em> (incl. Pardos, J.) &middot; Journal of Molecular Structure &middot; 2026, 1359, 145493</div>
-        </div>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none; color:var(--mute);"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-
-    </div>
-
-    <div class="card reveal" style="margin-top:28px; display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
-      <figure style="margin:0; flex:none;">
-        <svg viewBox="0 0 120 110" role="img" aria-label="Energy level diagram of a filled HOMO and an empty LUMO separated by a small gap" style="width:110px; height:100px; display:block; color:var(--mute);">
-          <line x1="15" y1="85" x2="70" y2="85" stroke="oklch(0.78 0.125 189)" stroke-width="3"/>
-          <circle cx="34" cy="85" r="3" fill="oklch(0.78 0.125 189)"/>
-          <circle cx="51" cy="85" r="3" fill="oklch(0.78 0.125 189)"/>
-          <line x1="15" y1="28" x2="70" y2="28" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
-          <line x1="90" y1="82" x2="90" y2="31" stroke="currentColor" stroke-width="1"/>
-          <path d="M90,82 L86,74 M90,82 L94,74" stroke="currentColor" stroke-width="1" fill="none"/>
-          <path d="M90,31 L86,39 M90,31 L94,39" stroke="currentColor" stroke-width="1" fill="none"/>
-          <text x="15" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--mute)">HOMO</text>
-          <text x="15" y="18" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--mute)">LUMO</text>
-          <text x="97" y="60" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--mute)">gap</text>
+<dialog class="dlg" id="d-bsc" aria-labelledby="d-bsc-t"><div class="dlg-head"><h3 id="d-bsc-t">BSc in Chemistry</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2018 &ndash; 2021</p>
+            <h3>BSc in Chemistry</h3>
+            <p class="where">Universidad de Zaragoza</p>
+            <ul>
+              <li>Thesis: DFT study of a waste-free, manganese-catalysed route from alcohols to amide and imine precursors (H&#8322; as the only byproduct), comparing four Mn&ndash;pincer catalysts to see how ligand design changes the preferred mechanism.</li>
+            </ul>
+          </div></dialog>
+<dialog class="dlg" id="d-msc" aria-labelledby="d-msc-t"><div class="dlg-head"><h3 id="d-msc-t">Erasmus Mundus MSc</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2021 &ndash; 2023</p>
+            <h3>Erasmus Mundus MSc Researcher</h3>
+            <p class="where">Universidad de Valencia / Universidad Aut&oacute;noma de Madrid</p>
+            <ul>
+              <li>Master's thesis: resolved a long-standing mechanistic controversy for GTP hydrolysis by RhoA (a Ras-superfamily GTPase implicated in breast, colon and lung cancers, and an active target for small-molecule inhibitor design) using QM/MM free-energy calculations.</li>
+              <li>Identified glutamine tautomerism as the rate-limiting proton-transfer step, matching the experimental rate constant and reconciling several competing mechanistic proposals from the literature; published in ACS Catalysis.</li>
+              <li>Trained in advanced electronic-structure theory, molecular simulation, computational modelling and scientific programming across a competitive, multi-institution European programme (EMTCCM).</li>
+            </ul>
+          </div></dialog>
+<dialog class="dlg" id="d-joc" aria-labelledby="d-joc-t"><div class="dlg-head"><h3 id="d-joc-t">J. Org. Chem.</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2024 &middot; Co-author</p>
+            <h3><a class="pub-title" href="https://doi.org/10.1021/acs.joc.4c01839" target="_blank" rel="noopener">Asymmetric Remote Aldol Cyclization Reaction to Synthesize Trifluoromethylated Heterospirocyclic Frameworks</a></h3>
+            <p>A new asymmetric route to fluorinated spirocyclic scaffolds, a structural motif of interest in drug discovery.</p>
+            <p class="cite">Trujillo-Sierra, J. <em>et al.</em> (incl. Pardos, J.) &middot; Journal of Organic Chemistry &middot; 2024, 89(18), 13654&ndash;13660</p>
+          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1021/acs.joc.4c01839" target="_blank" rel="noopener">Read the paper</a></div></div></dialog>
+<dialog class="dlg" id="d-acs" aria-labelledby="d-acs-t"><div class="dlg-head"><h3 id="d-acs-t">ACS Catalysis</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2025 &middot; First author</p>
+            <h3><a class="pub-title" href="https://doi.org/10.1021/acscatal.5c00719" target="_blank" rel="noopener">Mechanistic Insights into GTP Hydrolysis by the RhoA Protein: Catalytic Impact of Glutamine Tautomerism</a></h3>
+            <p>How a cancer-related enzyme breaks down GTP, settled with QM/MM free-energy simulations that match the measured rate.</p>
+            <p class="cite">Pardos, J. <em>et al.</em> &middot; ACS Catalysis &middot; 2025, 15(6), 4415&ndash;4428</p>
+          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1021/acscatal.5c00719" target="_blank" rel="noopener">Read the paper</a></div></div></dialog>
+<dialog class="dlg" id="d-dalton" aria-labelledby="d-dalton-t"><div class="dlg-head"><h3 id="d-dalton-t">Dalton Transactions</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2026 &middot; First author</p>
+            <h3><a class="pub-title" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Beyond bond distances: a purely geometrical descriptor correlating with covalency-related bonding terms</a></h3>
+            <p>Introduces the Penetration Index, a cheap geometric measure that tracks how covalent an interaction is. The basis of pidex.</p>
+            <p class="cite">Pardos, J.; Gonzalo, J.; Merino, P.; Echeverr&iacute;a, J. &middot; Dalton Transactions &middot; 2026, 55(9), 3967&ndash;3974</p>
+          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Read the paper</a></div></div></dialog>
+<dialog class="dlg" id="d-jms" aria-labelledby="d-jms-t"><div class="dlg-head"><h3 id="d-jms-t">J. Mol. Struct.</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2026 &middot; Co-author</p>
+            <h3><a class="pub-title" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener">Synthesis, characterization, computational study and nonlinear absorption properties of 4-(2-aminomethyl)pyridinium dipicrate</a></h3>
+            <p>An organic salt with strong nonlinear light absorption, of interest for laser protection, explained through its electronic structure.</p>
+            <p class="cite">Sultana, S. <em>et al.</em> (incl. Pardos, J.) &middot; Journal of Molecular Structure &middot; 2026, 1359, 145493</p>
+          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener">Read the paper</a></div><aside class="note-box">
+        <svg viewBox="0 0 120 110" role="img" aria-label="Energy level diagram of a filled HOMO and an empty LUMO separated by a small gap">
+          <line x1="15" y1="85" x2="70" y2="85" stroke="var(--n)" stroke-width="3"/>
+          <circle cx="34" cy="85" r="3" fill="var(--n)"/><circle cx="51" cy="85" r="3" fill="var(--n)"/>
+          <line x1="15" y1="28" x2="70" y2="28" stroke="var(--graphite)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="90" y1="82" x2="90" y2="31" stroke="var(--graphite)" stroke-width="1"/>
+          <path d="M90,82 L86,74 M90,82 L94,74 M90,31 L86,39 M90,31 L94,39" stroke="var(--graphite)" stroke-width="1" fill="none"/>
+          <g font-family="Schibsted Grotesk, sans-serif" font-size="10" fill="var(--graphite)"><text x="15" y="102">HOMO</text><text x="15" y="18">LUMO</text><text x="97" y="60">gap</text></g>
         </svg>
-        <figcaption style="font-size:11px; color:var(--mute); text-align:center; margin-top:4px;">HOMO&ndash;LUMO gap</figcaption>
-      </figure>
-      <div style="flex:1 1 260px; min-width:220px;">
-        <div class="eyebrow" style="margin-bottom:8px;"><span>Electronic structure &rarr; function</span></div>
-        <p style="color:var(--dim); font-size:14.5px; line-height:1.7; margin:0;">
-          In the <em>J. Mol. Struct.</em> paper above, we computed how a small HOMO&ndash;LUMO gap and high hyperpolarizability in an organic salt translate into a strong third-order nonlinear optical response; the same kind of electronic-structure&rarr;function link that shows up in catalyst design and drug-target binding.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- EXPERIENCE -->
-  <div id="experience" class="section section-tight">
-    <div class="eyebrow"><span class="num">05</span><span>&middot; Experience</span></div>
-    <h2 style="font-size:clamp(28px,3.4vw,40px); font-weight:700; margin-top:14px;">Research experience</h2>
-
-    <div style="margin-top:40px; max-width:760px;">
-
-      <div class="timeline-item reveal" style="transition-delay:0ms;">
-        <div class="timeline-dot"></div>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <h3 style="font-size:17px;">PhD Researcher, Computational Chemistry</h3>
-          <span class="mono" style="font-size:12.5px; color:var(--mute); white-space:nowrap;">2023 &ndash; Present</span>
+        <div>
+          <h3 class="minor">Electronic structure and function</h3>
+          <p>In the <em>J. Mol. Struct.</em> paper above, we computed how a small HOMO&ndash;LUMO gap and high hyperpolarizability in an organic salt translate into a strong third-order nonlinear optical response; the same kind of electronic-structure&rarr;function link that shows up in catalyst design and drug-target binding.</p>
         </div>
-        <div class="mono" style="font-size:12.5px; color:var(--mute); margin-top:4px;">Universidad de Zaragoza</div>
-        <ul style="margin:14px 0 0; padding-left:18px; color:var(--dim); font-size:14.5px; line-height:1.75;">
-          <li>Elucidating the catalytic mechanism of EarP, a bacterial enzyme with no human counterpart that modifies elongation factor EF-P (a modification linked to virulence and antibiotic resistance in pathogens such as <em>Pseudomonas aeruginosa</em>), studied here as a potential selective antibacterial target. Used QM/MM, molecular dynamics and metadynamics, cross-validated against experimental mutagenesis data.</li>
-          <li>Developed the Penetration Index, a geometrical bonding descriptor correlating with independently computed covalency descriptors (a cheaper proxy for bonding character than the energy-decomposition methods it was validated against); published in Dalton Transactions.</li>
-          <li>Investigated organic and inorganic reaction mechanisms and catalytic systems with DFT and QM/MM as part of multidisciplinary, international collaborations, including relating a molecule's electronic structure (HOMO&ndash;LUMO gap, hyperpolarizability) to its physical function, from catalytic activity to the nonlinear optical response of a laser-protection material.</li>
-          <li>Replaced ad-hoc analysis scripts with reusable Python packages and automated workflows for multiscale simulations on Linux/HPC infrastructure.</li>
-        </ul>
-      </div>
+      </aside></div></dialog>
+<dialog class="dlg" id="d-phd" aria-labelledby="d-phd-t"><div class="dlg-head"><h3 id="d-phd-t">PhD, final stage</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2023 &ndash; Present</p>
+            <h3>PhD Researcher, Computational Chemistry</h3>
+            <p class="where">Universidad de Zaragoza</p>
+            <ul>
+              <li>Elucidating the catalytic mechanism of EarP, a bacterial enzyme with no human counterpart that modifies elongation factor EF-P (a modification linked to virulence and antibiotic resistance in pathogens such as <em>Pseudomonas aeruginosa</em>), studied here as a potential selective antibacterial target. Used QM/MM, molecular dynamics and metadynamics, cross-validated against experimental mutagenesis data.</li>
+              <li>Developed the Penetration Index, a geometrical bonding descriptor correlating with independently computed covalency descriptors (a cheaper proxy for bonding character than the energy-decomposition methods it was validated against); published in Dalton Transactions.</li>
+              <li>Investigated organic and inorganic reaction mechanisms and catalytic systems with DFT and QM/MM as part of multidisciplinary, international collaborations, including relating a molecule's electronic structure (HOMO&ndash;LUMO gap, hyperpolarizability) to its physical function, from catalytic activity to the nonlinear optical response of a laser-protection material.</li>
+              <li>Replaced ad-hoc analysis scripts with reusable Python packages and automated workflows for multiscale simulations on Linux/HPC infrastructure.</li>
+            </ul>
+          </div></dialog>
+<dialog class="dlg" id="d-next" aria-labelledby="d-next-t"><div class="dlg-head"><h3 id="d-next-t">Industry R&amp;D</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">Where I'm headed</p><h3>Industry R&amp;D: research that ships as a product</h3><p>That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next.</p></div></dialog>
+<dialog class="dlg" id="d-about" aria-labelledby="d-about-t"><div class="dlg-head"><h3 id="d-about-t">Chemistry first, code as a tool.</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p>Computational chemist finishing a PhD, making the jump to an industry R&amp;D role. I use quantum chemistry and molecular simulation (QM/MM, DFT, molecular dynamics, metadynamics) to explain how enzymes and catalysts work and connect a molecule's structure to what it actually does, then use Python to turn that into results other people can use.</p>
+        <p>That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next. Along the way I build software that makes these methods usable by others, <a href="#projects">two of them with live demos</a>.</p><h4>Beyond the lab</h4><p class="hobbies">Basketball, cooking, hiking, board games and video games.</p><figure class="qmmm">
+          <svg viewBox="0 0 300 178" role="img" aria-label="A small quantum-mechanical core of bonded atoms at the center, enclosed by a dashed QM/MM boundary and surrounded by a looser shell of classical environment atoms">
+            <circle cx="150" cy="90" r="68" fill="none" stroke="var(--graphite)" stroke-width="1" stroke-dasharray="2,4" opacity="0.6"/>
+            <g fill="var(--graphite)" opacity="0.7">
+              <circle cx="105" cy="60" r="2.3"/><circle cx="128" cy="36" r="2"/><circle cx="160" cy="32" r="2.4"/><circle cx="195" cy="38" r="2"/><circle cx="210" cy="58" r="2.2"/><circle cx="215" cy="85" r="2"/><circle cx="210" cy="115" r="2.3"/><circle cx="185" cy="138" r="2"/><circle cx="150" cy="145" r="2.2"/><circle cx="115" cy="132" r="2"/><circle cx="90" cy="110" r="2.3"/><circle cx="85" cy="80" r="2"/>
+            </g>
+            <circle cx="150" cy="90" r="32" fill="none" stroke="var(--n)" stroke-width="1.4" stroke-dasharray="3,3"/>
+            <g stroke="var(--n)" stroke-width="1.6"><line x1="150" y1="90" x2="135" y2="77"/><line x1="150" y1="90" x2="165" y2="77"/><line x1="150" y1="90" x2="135" y2="102"/><line x1="150" y1="90" x2="165" y2="102"/></g>
+            <g fill="var(--n)"><circle cx="135" cy="77" r="3"/><circle cx="165" cy="77" r="3"/><circle cx="135" cy="102" r="3"/><circle cx="165" cy="102" r="3"/><circle cx="150" cy="90" r="4"/></g>
+            <text x="95" y="47" font-size="11" fill="var(--n)" font-family="Schibsted Grotesk, sans-serif" font-weight="600">QM core</text>
+            <text x="176" y="161" font-size="11" fill="var(--graphite)" font-family="Schibsted Grotesk, sans-serif">MM environment</text>
+          </svg>
+          <figcaption>A quantum-mechanical core (the atoms directly involved in bond-breaking) embedded in a classical molecular-mechanics environment: the QM/MM approach I use to simulate enzymes and catalysts too large to treat fully at the quantum level.</figcaption>
+        </figure></div></dialog>
+<dialog class="dlg" id="d-how" aria-labelledby="d-how-t"><div class="dlg-head"><h3 id="d-how-t">How I build software</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><div class="how-grid">
+          <div><h4>AI-assisted, human-directed</h4><p>I build with Claude Code and Antigravity, with my own skills and subagents for recurring tasks. The AI writes much of the code; the scientific design and the call on what is correct are mine.</p></div>
+          <div><h4>Checked against real chemistry</h4><p>Results are compared with published data and reference calculations, and every tool states its assumptions and which outputs are still experimental.</p></div>
+          <div><h4>Tested and reproducible</h4><p>Inputs are validated before anything runs, and automated tests run on every change across Windows, macOS and Linux.</p></div>
+          <div><h4>Reviewed before it ships</h4><p>In larger projects like pidex, each milestone gets an independent code review, and I sign it off only once the findings are fixed.</p></div>
+        </div></div></dialog>
+<dialog class="dlg" id="d-small" aria-labelledby="d-small-t"><div class="dlg-head"><h3 id="d-small-t">Smaller tools</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><ul class="small-tools">
+        <li><b>frame_extractor</b> <span class="stack-inline">MDAnalysis, ParmEd</span><br>Pulls specific frames or ranges out of MD trajectories, replicating a common AMBER workflow.</li>
+        <li><b>SugarPuckering</b> <span class="status status-wip">in progress</span> <span class="stack-inline">mdtraj</span><br>Tracks the 3D shape of sugar rings across structures and simulations, with the specialised plots this analysis needs.</li>
+      </ul></div></dialog>
 
-      <div class="timeline-item reveal" style="transition-delay:80ms;">
-        <div class="timeline-dot"></div>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <h3 style="font-size:17px;">Erasmus Mundus MSc Researcher</h3>
-          <span class="mono" style="font-size:12.5px; color:var(--mute); white-space:nowrap;">2021 &ndash; 2023</span>
-        </div>
-        <div class="mono" style="font-size:12.5px; color:var(--mute); margin-top:4px;">Universidad de Valencia / Universidad Aut&oacute;noma de Madrid</div>
-        <ul style="margin:14px 0 0; padding-left:18px; color:var(--dim); font-size:14.5px; line-height:1.75;">
-          <li>Master's thesis: resolved a long-standing mechanistic controversy for GTP hydrolysis by RhoA (a Ras-superfamily GTPase implicated in breast, colon and lung cancers, and an active target for small-molecule inhibitor design) using QM/MM free-energy calculations.</li>
-          <li>Identified glutamine tautomerism as the rate-limiting proton-transfer step, matching the experimental rate constant and reconciling several competing mechanistic proposals from the literature; published in ACS Catalysis.</li>
-          <li>Trained in advanced electronic-structure theory, molecular simulation, computational modelling and scientific programming across a competitive, multi-institution European programme (EMTCCM).</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item reveal" style="transition-delay:160ms;">
-        <div class="timeline-dot"></div>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <h3 style="font-size:17px;">BSc in Chemistry</h3>
-          <span class="mono" style="font-size:12.5px; color:var(--mute); white-space:nowrap;">2018 &ndash; 2021</span>
-        </div>
-        <div class="mono" style="font-size:12.5px; color:var(--mute); margin-top:4px;">Universidad de Zaragoza</div>
-        <ul style="margin:14px 0 0; padding-left:18px; color:var(--dim); font-size:14.5px; line-height:1.75;">
-          <li>Thesis: DFT study of a waste-free, manganese-catalysed route from alcohols to amide and imine precursors (H&#8322; as the only byproduct), comparing four Mn&ndash;pincer catalysts to see how ligand design changes the preferred mechanism.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- CONTACT / FOOTER -->
-  <div id="contact" class="section" style="text-align:center; padding-top:80px;">
-    <div class="eyebrow reveal" style="justify-content:center;"><span class="num">06</span><span>&middot; Contact</span></div>
-    <h2 class="reveal" style="font-size:clamp(30px,4vw,46px); font-weight:700; margin-top:16px; transition-delay:60ms;">Let's talk.</h2>
-    <p class="reveal" style="color:var(--dim); font-size:16.5px; max-width:520px; margin:16px auto 0; line-height:1.7; transition-delay:120ms;">
-      Open to industry roles in computational chemistry and molecular modelling, with a growing interest in applied ML, quantum computing and corporate R&amp;D. If any of the above is a fit, I'd like to hear from you.
-    </p>
-    <div class="reveal" style="margin-top:32px; transition-delay:180ms;">
-      <a class="btn btn-primary" href="mailto:jorgepardosblasco@gmail.com" style="font-size:15px; padding:15px 26px;">
-        jorgepardosblasco@gmail.com
-      </a>
-    </div>
-
-    <div class="reveal" style="display:flex; gap:12px; justify-content:center; margin-top:28px; transition-delay:220ms;">
-      <a class="footer-icon" href="https://www.linkedin.com/in/jorge-pardos-blasco-253a6a20b" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 16v-3a2 2 0 0 1 4 0v3"/></svg>
-      </a>
-      <a class="footer-icon" href="https://github.com/JorgePardos" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 8 5 12 9 16"/><polyline points="15 8 19 12 15 16"/></svg>
-      </a>
-      <a class="footer-icon" href="mailto:jorgepardosblasco@gmail.com" aria-label="Email">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
-      </a>
-    </div>
-
-    <div class="hairline" style="margin:56px 0 26px;"></div>
-    <div class="mono" style="font-size:12px; color:var(--mute); padding-bottom:40px;">Jorge Pardos Blasco &middot; Zaragoza, Spain</div>
-  </div>
-
-</div>
-
-<dialog class="proj-dlg" id="dlg-pidex" aria-labelledby="dlg-pidex-t">
-  <div class="dlg-head">
-    <h3 id="dlg-pidex-t" style="font-size:22px;">pidex</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The problem</h4>
-        <p>A distance alone does not tell you how strong a contact is: 2.5&nbsp;&Aring; is a weak contact for O&ndash;H but almost a bond for I&ndash;N. Analysing this across structures, simulations and reactions meant juggling several separate scripts of mine.</p>
-        <h4>What it does</h4>
-        <p>Computes the Penetration Index, which places every interatomic contact on one scale from van der Waals contact (0&nbsp;%) to single bond (100&nbsp;%), using the descriptor I co-developed and published in <em>Dalton Transactions</em> (2026). It works at three levels: single structures and crystals, molecular dynamics with replicas (hydrogen bonds, contacts, solvation, clustering) and QM/MM reaction paths. Every result reports the index next to the distance.</p>
-        <h4>How it is built</h4>
-        <ul><li>Python package with a command line and a web app that share one validated input format.</li><li>Web app with an interactive Mol* 3D viewer: click two atoms and get their index straight away.</li><li>Publication-ready figure styles, full documentation, automated tests and CI on Windows, macOS and Linux.</li><li>Public demo self-hosted with Docker and Cloudflare Tunnel.</li><li>Replaces three earlier tools of mine, including PenIndex and md-interactions.</li></ul>
-        <h4>Status</h4>
-        <p>Paper in preparation; the code goes public on submission.</p>
-        <figure class="dlg-fig"><img src="img/pidex_same_distance.png" alt="" loading="lazy"><figcaption>Same distance, different contact: at 2.5&nbsp;&Aring; the index goes from about 10&nbsp;% for O&ndash;H to 75&nbsp;% for I&ndash;N (a), and the distance that means &ldquo;van der Waals contact&rdquo; or &ldquo;bond&rdquo; changes with the element pair (b).</figcaption></figure>
-        <div class="dlg-links"><a class="btn btn-primary" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener">Try the live demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="btn btn-ghost" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Read the paper <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </div>
-</dialog>
-<dialog class="proj-dlg" id="dlg-m2i" aria-labelledby="dlg-m2i-t">
-  <div class="dlg-head">
-    <h3 id="dlg-m2i-t" style="font-size:22px;">Molecule2input</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The problem</h4>
-        <p>Setting up a quantum chemistry calculation from a drawn molecule means redrawing it, building 3D coordinates and checking stereochemistry, charge and spin by hand: a slow, error-prone step every computational chemist knows.</p>
-        <h4>What it does</h4>
-        <p>Takes a photo, a ChemDraw sketch or a typed structure and returns a ready-to-run input file for Gaussian or ORCA, through a web app that needs no coding.</p>
-        <h4>How it is built</h4>
-        <ul><li>A pretrained image-to-structure model (DECIMER, MolScribe) reads the picture.</li><li>Deterministic RDKit logic then handles stereochemistry (CIP), charge and spin assignment and 3D embedding.</li><li>An explicit human check sits at the one step where the model can be wrong, such as stereocentres: the model proposes, the chemist confirms.</li></ul>
-        <figure class="dlg-fig"><img src="img/m2i_drawn_molecule.png" alt="" loading="lazy"><figcaption>Example input: a drawn molecule with a stereocentre, the kind of detail the verification step is there to confirm.</figcaption></figure>
-        <div class="dlg-links"><a class="btn btn-primary" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener">Try the live demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </div>
-</dialog>
-<dialog class="proj-dlg" id="dlg-pignn" aria-labelledby="dlg-pignn-t">
-  <div class="dlg-head">
-    <h3 id="dlg-pignn-t" style="font-size:22px;">PI-GNN</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The question</h4>
-        <p>Does a physics-based descriptor, the Penetration Index behind pidex, help a graph neural network predict non-covalent interaction energies better than raw interatomic distances, especially on interaction types it has never seen?</p>
-        <h4>What I did</h4>
-        <p>Trained a small PyTorch GNN on 1,170 DFT single-point energies across five interaction families (halogen, chalcogen, pnictogen, tetrel and hydrogen bonds), comparing the index and the distance as the edge feature. Testing left out one electrophile at a time, to measure generalisation to unseen cases.</p>
-        <h4>Result</h4>
-        <p>Mean absolute error of 3.49 kcal/mol with the index versus 4.01 kcal/mol with distance, with the index-based model better in 69&nbsp;% of the held-out tests.</p>
-        <figure class="dlg-fig"><img src="img/pignn_mae_by_family.png" alt="" loading="lazy"><figcaption>Held-out test error by interaction family: distance only (grey) versus the Penetration Index only (blue).</figcaption></figure>
-        <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener">View on GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </div>
-</dialog>
-<dialog class="proj-dlg" id="dlg-adora2a" aria-labelledby="dlg-adora2a-t">
-  <div class="dlg-head">
-    <h3 id="dlg-adora2a-t" style="font-size:22px;">ADORA2A audit</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The problem</h4>
-        <p>Virtual screens often fail later because of choices made at the start: docking into a receptor conformation or construct that does not suit the question, pooling bioactivity measurements that are not comparable, testing against decoys that are easy to tell apart by size and polarity alone, and judging success with metrics that hide poor early enrichment.</p>
-        <h4>What I did</h4>
-        <p>Used the human adenosine A<sub>2</sub><sub>A</sub> receptor as a worked case and audited each step: every A<sub>2A</sub> structure in the PDB (state, construct, mutations in the pocket, sodium ion, ordered waters), ChEMBL bioactivity curation that keeps assay provenance, property-matched decoys with a leakage test, and a retrospective benchmark that compares simple similarity, 3D shape and AutoDock Vina docking into dry and crystallographically hydrated receptors.</p>
-        <h4>What came out</h4>
-        <ul><li>Most structures use a thermostabilised construct with mutations inside the binding pocket, including the highest-resolution ones, so &ldquo;best resolution&rdquo; is a poor selection rule.</li><li>Keeping the ordered waters fixes cognate redocking, but does not make docking competitive: plain 2D similarity to a known ligand recovered far more actives early.</li><li>Docking scores did not track experimental affinity, and a blind PAINS filter would have removed clinical-stage antagonists.</li></ul>
-        <h4>How it is built</h4>
-        <p>Python package with a deterministic command-line pipeline, an executed notebook, written reports, unit tests and linting. Bootstrap confidence intervals and early-enrichment metrics (EF, BEDROC) are implemented from scratch and tested.</p>
-        <figure class="dlg-fig"><img src="img/adora2a_enrichment.png" alt="" loading="lazy"><figcaption>Same screen, two views: global ROC curves (left) rank methods close together, while early enrichment (right) separates them clearly.</figcaption></figure>
-        <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/ADORA2A" target="_blank" rel="noopener">View on GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </div>
-</dialog>
-<dialog class="proj-dlg" id="dlg-hitlens" aria-labelledby="dlg-hitlens-t">
-  <div class="dlg-head">
-    <h3 id="dlg-hitlens-t" style="font-size:22px;">hitlens</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The problem</h4>
-        <p>There are dozens of chemistry servers for AI agents (MCP), but most simply wrap an API into many thin tools, so the agent has to chain calls and stitch the answer together. Worse, a substructure alert becomes a verdict: an agent that sees &ldquo;PAINS&rdquo; discards the compound, even though aspirin and paracetamol also trigger filters.</p>
-        <h4>What it does</h4>
-        <p>Eight tools shaped around medicinal-chemistry questions instead of around APIs. One call profiles a molecule (normalised structure, properties, rules, interpreted alerts); others triage a list of hits, find analogues, pick a diverse subset, explain what an alert actually measures, and pull bioactivity from ChEMBL and PubChem. Every alert says what it measures, where it comes from and what would confirm it; every external datum carries its source identifier.</p>
-        <h4>How it is built</h4>
-        <ul><li>Structures are normalised first, so a salt and its free acid count as one compound.</li><li>Pure chemistry layer, independent of MCP, so it is testable offline; network calls are cached and fail honestly instead of being filled in from memory.</li><li>47 unit and integration tests (through a real MCP client) and CI on GitHub Actions.</li><li>An <span class="mono">evals/</span> suite of 13 decision scenarios checks that the output leads an agent to the right decision, not just that the code runs. The founding case is not discarding aspirin.</li></ul>
-        <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/hitlens" target="_blank" rel="noopener">View on GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  </div>
-</dialog>
-<dialog class="proj-dlg" id="dlg-e2q" aria-labelledby="dlg-e2q-t">
-  <div class="dlg-head">
-    <h3 id="dlg-e2q-t" style="font-size:22px;">Enzyme2Qubits</h3>
-    <button type="button" class="dlg-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="dlg-body">
-        <h4>The question</h4>
-        <p>How much does it cost, classically and on a quantum computer, to compute the electronic part of an enzymatic reaction barrier (and of the selectivity between two competing pathways) to chemical accuracy? Is that the error that dominates, and what can already be run today?</p>
-        <h4>Approach</h4>
-        <p>Starting from free-energy QM/MM reaction paths of a glycosyltransferase with two competing pathways, the project extracts cluster models of reactant, transition state and product, selects active spaces automatically, computes classical references (CASSCF, NEVPT2, DMRG) and their cost, builds the active-space Hamiltonian and its factorisations, and estimates fault-tolerant resources for phase estimation. A minimal fragment is then run on a quantum emulator.</p>
-        <h4>Status</h4>
-        <p>In development. The cluster extraction, QM/MM-embedded energies and geometry relaxation are in place, and the classical active-space and DMRG references are under way. The enzyme system comes from an unpublished study, so the repository is private and no mechanistic results are shown here.</p>
-  </div>
-</dialog>
-
-<script>
-(function () {
-  var els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || typeof IntersectionObserver === 'undefined') {
-    els.forEach(function (el) { el.classList.add('is-visible'); });
-    return;
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  els.forEach(function (el) { io.observe(el); });
-})();
-
-(function () {
-  var scroller = document.getElementById('projScroll');
-  if (!scroller) return;
-  var btnLeft = document.querySelector('.proj-scroll-btn-left');
-  var btnRight = document.querySelector('.proj-scroll-btn-right');
-
-  function step() {
-    var card = scroller.querySelector('.card');
-    if (!card) return 320;
-    var gap = parseFloat(getComputedStyle(scroller).columnGap || 20);
-    return card.getBoundingClientRect().width + gap;
-  }
-  function updateButtons() {
-    var max = scroller.scrollWidth - scroller.clientWidth - 1;
-    if (btnLeft) btnLeft.style.opacity = scroller.scrollLeft <= 0 ? '0.35' : '1';
-    if (btnRight) btnRight.style.opacity = scroller.scrollLeft >= max ? '0.35' : '1';
-  }
-  if (btnLeft) btnLeft.addEventListener('click', function () { scroller.scrollBy({ left: -step(), behavior: 'smooth' }); });
-  if (btnRight) btnRight.addEventListener('click', function () { scroller.scrollBy({ left: step(), behavior: 'smooth' }); });
-  scroller.addEventListener('scroll', updateButtons, { passive: true });
-  window.addEventListener('resize', updateButtons);
-  updateButtons();
-})();
-
-(function () {
-  document.querySelectorAll('.proj-more').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var d = document.getElementById(b.getAttribute('data-dlg'));
-      if (d && d.showModal) { d.showModal(); }
-    });
-  });
-  document.querySelectorAll('dialog.proj-dlg').forEach(function (d) {
-    d.querySelector('.dlg-close').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-  });
-})();
-</script>
-
+<script src="hero.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
