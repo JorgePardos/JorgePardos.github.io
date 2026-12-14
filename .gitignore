@@ -1,3 +1,29 @@
+# Archivos comprimidos
 *.zip
+
+# Sistema operativo
 Thumbs.db
 desktop.ini
+.DS_Store
+._*
+
+# Carpetas de trabajo (no van a la web publicada)
+_rediseno/
+
+# Herramientas y editores
+.claude/
+.vscode/
+.idea/
+
+# Ficheros temporales y bloqueos de Office/LibreOffice
+~$*
+.~lock.*#
+*.tmp
+*.bak
+*.orig
+
+# Dependencias y builds
+node_modules/
+
+# CV: lleva datos personales, no publicar
+cv/

@@ -20,13 +20,33 @@
   document.querySelectorAll('[data-anim]').forEach(function (el) { io.observe(el); });
 
   /* ---------- tabla periódica ---------- */
-  var table = document.querySelector('.ptable'), legs = [].slice.call(document.querySelectorAll('.leg'));
+  var table = document.querySelector('.ptable'), legs = [].slice.call(document.querySelectorAll('.legend:not(.wfilter) .leg'));
   legs.forEach(function (b) {
     b.addEventListener('click', function () {
       var on = b.getAttribute('aria-pressed') !== 'true';
       legs.forEach(function (o) { o.setAttribute('aria-pressed', on && o === b); });
       table.classList.toggle('filter', on);
       table.querySelectorAll('.el').forEach(function (e) { e.classList.toggle('on', on && e.dataset.c === b.dataset.c); });
+    });
+  });
+
+
+  /* ---------- filtros de Work ---------- */
+  var bento = document.querySelector('.bento'), wfs = [].slice.call(document.querySelectorAll('.wfilter .leg'));
+  wfs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      wfs.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      if (f === 'all') { bento.classList.remove('filter'); return; }
+      bento.classList.add('filter');
+      bento.querySelectorAll('.card').forEach(function (c) {
+        c.classList.toggle('on', (c.dataset.tags || '').split(' ').indexOf(f) > -1);
+      });
+      bento.querySelectorAll('.group-h').forEach(function (h) {
+        var nxt = h.nextElementSibling, any = false;
+        while (nxt && !nxt.classList.contains('group-h')) { if (nxt.classList.contains('on')) any = true; nxt = nxt.nextElementSibling; }
+        h.classList.toggle('on', any);
+      });
     });
   });
 

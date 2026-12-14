@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jorge Pardos Blasco &middot; Computational Chemist</title>
-<meta name="description" content="Portfolio of Jorge Pardos Blasco, computational chemistry PhD candidate: molecular simulation, QM/MM, and personal software projects.">
+<meta name="description" content="Jorge Pardos Blasco, Computational Chemist (PhD Candidate): molecular modelling, QM/MM and enzyme mechanisms, scientific software and AI for chemistry.">
 <meta name="theme-color" content="#EEF0F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23C3135A%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,22 +23,64 @@
 <section id="top" class="hero" aria-labelledby="hero-name">
   <canvas id="enzyme" aria-hidden="true"></canvas>
   <div class="hero-text">
+    <p class="eyebrow">Computational Chemist (PhD Candidate)<span> · Molecular Modelling, Scientific Software &amp; AI for Chemistry</span></p>
     <h1 id="hero-name"><span>Jorge</span> <span>Pardos</span> <span class="hl">Blasco</span></h1>
     <p class="lede">I model how enzymes and catalysts work, and build the software that turns those methods into tools.</p>
-    <div class="row"><a class="btn btn-solid big-btn" href="#work">See my work</a><a class="btn big-btn" href="mailto:jorgepardosblasco@gmail.com">Get in touch</a></div>
+    <div class="row"><a class="btn btn-solid big-btn" href="#work">See my work</a><a class="btn big-btn" href="https://www.linkedin.com/in/jorge-pardos-blasco-253a6a20b" target="_blank" rel="noopener">LinkedIn</a><a class="btn big-btn" href="https://github.com/JorgePardos" target="_blank" rel="noopener">GitHub</a></div>
   </div>
   <div id="space" aria-hidden="true"></div>
   <nav class="domains" aria-label="Explore">
     <a class="dom d0" href="#work">My work</a><a class="dom d1" href="#path">My path</a><a class="dom d2" href="#about">About me</a><a class="dom d3" href="#skills">Skills</a><a class="dom d4" href="#contact">Contact</a>
   </nav>
-  <ul class="facts-strip"><li><b>4</b> papers</li><li><b>2</b> live demos</li><li><b>PhD</b> final stage</li><li><b>Zaragoza</b> Spain</li></ul>
+  <ul class="facts-strip"><li><b>4</b> papers, 2 first-author</li><li><b>9</b> projects</li><li><b>PhD</b> final stage</li><li><b>Zaragoza</b> Spain</li></ul>
   <button type="button" id="pause" class="pause" aria-pressed="false">Pause motion</button>
 </section>
 
 <section id="work" class="sec" aria-labelledby="work-h">
-  <h2 id="work-h">Things I've built</h2>
+  <h2 id="work-h">My work</h2>
+  <div class="legend wfilter" role="group" aria-label="Filter work by topic"><button type="button" class="leg c5" data-f="all" aria-pressed="true">All</button><button type="button" class="leg c0" data-f="research" aria-pressed="false">Research</button><button type="button" class="leg c3" data-f="drug" aria-pressed="false">Drug discovery</button><button type="button" class="leg c1" data-f="ml" aria-pressed="false">Machine learning</button><button type="button" class="leg c2" data-f="quantum" aria-pressed="false">Quantum</button><button type="button" class="leg c4" data-f="software" aria-pressed="false">Software</button></div>
   <div class="bento">
-<article class="card ink w7" data-anim>
+<p class="group-h" data-group="research"><span>Research</span> Mechanisms I've worked out</p>
+<article class="card white w4" data-anim data-tags="research drug">
+  <div class="visual"><svg class="v-prof" viewBox="0 0 320 220" aria-hidden="true">
+    <line class="ax" x1="30" y1="190" x2="300" y2="190"/><line class="ax" x1="30" y1="190" x2="30" y2="20"/>
+    <text class="axl" x="298" y="206" text-anchor="end">reaction coordinate</text><text class="axl" x="22" y="24" text-anchor="end" transform="rotate(-90 22 24)">ΔG</text>
+    <path class="alt" d="M40 150 C90 150 110 40 150 40 C190 40 205 165 290 165"/>
+    <path class="main" d="M40 150 C90 150 115 78 155 78 C195 78 210 165 290 165"/>
+    <circle class="ts" cx="155" cy="78" r="9"/>
+    <text class="lbl" x="40" y="138">GTP</text><text class="lbl" x="288" y="185" text-anchor="end">GDP + Pi</text>
+    <g class="chk"><rect x="176" y="50" width="96" height="26" rx="13"/><text x="224" y="68" text-anchor="middle">≈ experiment</text></g>
+  </svg></div>
+  <div class="cap"><span class="tag">Published · ACS Catal. 2025</span><h3>RhoA</h3><p>Settling how a cancer-related GTPase breaks down GTP.</p>
+  <div class="row"><a class="btn btn-solid" href="https://doi.org/10.1021/acscatal.5c00719" target="_blank" rel="noopener" aria-label="Read the RhoA paper">Paper</a><button type="button" class="btn" data-dlg="dlg-rhoa" aria-haspopup="dialog" aria-label="More about the RhoA study">More</button></div></div>
+</article>
+<article class="card ink w4" data-anim data-tags="research drug">
+  <div class="visual"><svg class="v-earp" viewBox="0 0 320 220" aria-hidden="true">
+    <g class="sugar"><path d="M70 70 l34 -20 l34 20 l0 40 l-34 20 l-34 -20z"/><text x="104" y="96" text-anchor="middle">Rha</text></g>
+    <g class="arg"><circle cx="240" cy="150" r="30"/><text x="240" y="156" text-anchor="middle">Arg</text></g>
+    <path class="bond" d="M138 110 C175 125 190 140 210 146"/>
+    <g class="leave"><rect x="20" y="150" width="70" height="28" rx="14"/><text x="55" y="169" text-anchor="middle">TDP</text></g>
+    <path class="brk" d="M88 128 L70 150"/>
+    <text class="enz" x="300" y="30" text-anchor="end">EarP</text>
+  </svg></div>
+  <div class="cap"><span class="tag">Submitted · PhD</span><h3>EarP</h3><p>How a bacterial enzyme tags its target with a sugar.</p>
+  <div class="row"><button type="button" class="btn" data-dlg="dlg-earp" aria-haspopup="dialog" aria-label="More about the EarP study">More</button></div></div>
+</article>
+<article class="card rasp w4" data-anim data-tags="research ml">
+  <div class="visual"><svg class="v-dprc" viewBox="0 0 320 220" aria-hidden="true">
+    <line class="ax" x1="40" y1="185" x2="300" y2="185"/><line class="ax" x1="40" y1="185" x2="40" y2="20"/>
+    <text class="axl" x="300" y="205" text-anchor="end">cost</text><text class="axl" x="32" y="24" text-anchor="end" transform="rotate(-90 32 24)">error</text>
+    <circle class="pt-a" cx="85" cy="55" r="12"/><text class="lbl" x="105" y="60">DFTB3</text>
+    <circle class="pt-b" cx="265" cy="150" r="12"/><text class="lbl" x="250" y="132" text-anchor="end">DFT</text>
+    <path class="arr" d="M85 70 L85 140"/><path class="arrh" d="M77 130 L85 145 L93 130"/>
+    <circle class="pt-c" cx="85" cy="155" r="12"/><text class="lbl" x="105" y="160">+ DPRc</text>
+  </svg></div>
+  <div class="cap"><span class="tag">In progress · ML/MM</span><h3>Sulfatases</h3><p>DFT-quality QM/MM at semi-empirical cost.</p>
+  <div class="row"><button type="button" class="btn" data-dlg="dlg-sulf" aria-haspopup="dialog" aria-label="More about the sulfatase project">More</button></div></div>
+</article>
+<p class="group-h" data-group="software"><span>Software</span> Tools and case studies</p>
+
+<article class="card ink w7" data-anim data-tags="software">
   <div class="visual"><svg class="v-pidex" viewBox="0 0 520 280" aria-hidden="true">
 <defs><radialGradient id="gI2" cx="34%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9B45C4"/><stop offset="1" stop-color="#3B0F52"/></radialGradient><radialGradient id="gN2" cx="34%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#3F66E0"/><stop offset="1" stop-color="#142A80"/></radialGradient></defs>
 <g class="a1"><circle cx="190" cy="125" r="100" class="vdw" stroke="#C58BE0"/><circle cx="190" cy="125" r="62" fill="url(#gI2)"/><text x="190" y="137">I</text></g>
@@ -47,34 +89,34 @@
   <div class="cap"><span class="tag">Live demo</span><h3>pidex</h3><p>Measures how close two atoms are to forming a bond.</p>
   <div class="row"><a class="btn btn-solid" href="https://tommy-lonely-screenshot-audit.trycloudflare.com/" target="_blank" rel="noopener" aria-label="Try it live: pidex">Try it live</a><button type="button" class="btn" data-dlg="dlg-pidex" aria-haspopup="dialog" aria-label="More about pidex">More</button></div></div>
 </article>
-<article class="card rasp w5" data-anim>
+<article class="card rasp w5" data-anim data-tags="software ml">
   <div class="visual"><div class="v-m2i" aria-hidden="true"><div class="sketch"><img src="img/m2i_drawn_molecule.png" alt=""><i></i></div><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h36M28 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="file"><em>.gjf / .inp</em><i style="--w:70%;--d:0.0s"></i><i style="--w:45%;--d:0.25s"></i><i style="--w:90%;--d:0.5s"></i><i style="--w:85%;--d:0.75s"></i><i style="--w:88%;--d:1.0s"></i><i style="--w:80%;--d:1.25s"></i><i style="--w:60%;--d:1.5s"></i></div></div></div>
   <div class="cap"><span class="tag">Live demo</span><h3>Molecule2input</h3><p>From a sketch of a molecule to a ready-to-run input file.</p>
   <div class="row"><a class="btn btn-solid" href="https://clearance-capitol-soldier-bringing.trycloudflare.com/" target="_blank" rel="noopener" aria-label="Try it live: Molecule2input">Try it live</a><button type="button" class="btn" data-dlg="dlg-m2i" aria-haspopup="dialog" aria-label="More about Molecule2input">More</button></div></div>
 </article>
-<article class="card white w5" data-anim>
+<article class="card white w5" data-anim data-tags="ml software">
   <div class="visual"><div class="v-gnn"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="edges"><path d="M40 50 110 30 180 70 150 150 70 160 40 50 110 100 180 70M110 30v70l40 50M70 160l40-60"/></g><g class="nodes"><circle cx="40" cy="50" r="16"/><circle cx="110" cy="30" r="13"/><circle cx="180" cy="70" r="18"/><circle cx="150" cy="150" r="14"/><circle cx="70" cy="160" r="17"/><circle cx="110" cy="100" r="22"/></g></svg>
 <div class="bars" role="img" aria-label="Mean absolute error: 4.01 kcal/mol with distance, 3.49 with the Penetration Index"><div><b>4.01</b><i style="--h:100%"></i><span>distance</span></div><div class="win"><b>3.49</b><i style="--h:87%"></i><span>Penetration Index</span></div><p>MAE, kcal/mol</p></div></div></div>
   <div class="cap"><span class="tag">Machine learning</span><h3>PI-GNN</h3><p>Does a physics-based descriptor help a neural network?</p>
   <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener" aria-label="GitHub: PI-GNN">GitHub</a><button type="button" class="btn" data-dlg="dlg-pignn" aria-haspopup="dialog" aria-label="More about PI-GNN">More</button></div></div>
 </article>
-<article class="card white w7" data-anim>
+<article class="card white w7" data-anim data-tags="drug">
   <div class="visual"><div class="v-fig"><img src="img/adora2a_enrichment.png" alt="ROC curves and early enrichment on the adenosine A2A receptor" loading="lazy"></div></div>
   <div class="cap"><span class="tag">Case study</span><h3>ADORA2A audit</h3><p>What goes wrong before a virtual screen even starts.</p>
   <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/ADORA2A" target="_blank" rel="noopener" aria-label="GitHub: ADORA2A audit">GitHub</a><button type="button" class="btn" data-dlg="dlg-adora2a" aria-haspopup="dialog" aria-label="More about ADORA2A audit">More</button></div></div>
 </article>
-<article class="card white w6" data-anim>
+<article class="card white w6" data-anim data-tags="drug software">
   <div class="visual"><div class="v-hit"><div class="verdict" aria-hidden="true"><span class="mol-name">aspirin</span><span class="flag">PAINS alert</span><span class="keep">keep</span></div><div class="nums"><div><b>8</b>tools</div><div><b>47</b>tests</div><div><b>13</b>decision evals</div></div></div></div>
   <div class="cap"><span class="tag">MCP server</span><h3>hitlens</h3><p>An alert is not a verdict.</p>
   <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/hitlens" target="_blank" rel="noopener" aria-label="GitHub: hitlens">GitHub</a><button type="button" class="btn" data-dlg="dlg-hitlens" aria-haspopup="dialog" aria-label="More about hitlens">More</button></div></div>
 </article>
-<article class="card ink w6" data-anim>
+<article class="card ink w6" data-anim data-tags="quantum research">
   <div class="visual"><svg class="v-q" viewBox="0 0 400 340" aria-hidden="true"><g transform="translate(200 170)"><g transform="rotate(0)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-0.0s"/></g><g transform="rotate(60)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-1.7s"/></g><g transform="rotate(120)"><ellipse rx="160" ry="52"/><circle class="orb" r="11" style="--d:-3.4s"/></g><circle r="34" class="core"/><text y="9">|&#968;&#10217;</text></g></svg></div>
   <div class="cap"><span class="tag">In progress</span><h3>Enzyme2Qubits</h3><p>Is quantum computing worth it for a real enzymatic reaction?</p>
   <div class="row"><button type="button" class="btn" data-dlg="dlg-e2q" aria-haspopup="dialog" aria-label="More about Enzyme2Qubits">More</button></div></div>
 </article>
   </div>
-  <div class="row more-row"><button type="button" class="btn" data-dlg="d-small" aria-haspopup="dialog">Smaller tools</button><button type="button" class="btn" data-dlg="d-how" aria-haspopup="dialog">How I build software</button></div>
+  <div class="how-line"><p><b>How I build software:</b> AI-assisted with Claude Code and Antigravity, human-directed; results checked against published data and reference calculations; pidex and hitlens tested in CI.</p><div class="row"><button type="button" class="btn" data-dlg="d-how" aria-haspopup="dialog">How I build software</button><button type="button" class="btn" data-dlg="d-small" aria-haspopup="dialog">Smaller tools</button></div></div>
 </section>
 
 <section id="path" class="sec" aria-labelledby="path-h">
@@ -82,28 +124,31 @@
   <div class="profile" id="profile" data-anim>
     <svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path id="curve" d="M0,335 L70,335 C130,335 125,235 185,235 C240,235 240,290 300,290 C560,290 640,75 830,75 C900,75 890,365 955,365 L1000,365"/></svg>
     <span class="ball" id="ball" aria-hidden="true"></span>
-    <button type="button" class="pt exp down" data-dlg="d-bsc" data-x="70" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>BSc Chemistry</b><small>2018</small></span></button><button type="button" class="pt exp down" data-dlg="d-msc" data-x="300" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>MSc Erasmus Mundus</b><small>2021</small></span></button><button type="button" class="pt pub ul" data-dlg="d-joc" data-x="470" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>JOC</b><small>2024</small></span></button><button type="button" class="pt pub dr" data-dlg="d-acs" data-x="570" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>ACS Catal.</b><small>2025</small></span></button><button type="button" class="pt pub ul" data-dlg="d-dalton" data-x="660" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Dalton</b><small>2026</small></span></button><button type="button" class="pt pub dr" data-dlg="d-jms" data-x="730" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>J. Mol. Struct.</b><small>2026</small></span></button><button type="button" class="pt exp up" data-dlg="d-phd" data-x="830" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>PhD</b><small>now</small></span></button><button type="button" class="pt exp down" data-dlg="d-next" data-x="955" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Industry R&amp;D</b><small>next</small></span></button>
+    <button type="button" class="pt exp down" data-dlg="d-bsc" data-x="70" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>BSc Chemistry</b><small>2018</small><i>Mn catalysis · DFT</i></span></button><button type="button" class="pt exp down" data-dlg="d-msc" data-x="300" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>MSc Erasmus Mundus</b><small>2021</small><i>RhoA · QM/MM</i></span></button><button type="button" class="pt pub ul" data-dlg="d-joc" data-x="470" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>JOC</b><small>2024</small></span></button><button type="button" class="pt pub dr" data-dlg="d-acs" data-x="570" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>ACS Catal.</b><small>2025</small></span></button><button type="button" class="pt pub ul" data-dlg="d-dalton" data-x="660" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Dalton</b><small>2026</small></span></button><button type="button" class="pt pub dr" data-dlg="d-jms" data-x="730" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>J. Mol. Struct.</b><small>2026</small></span></button><button type="button" class="pt exp up" data-dlg="d-phd" data-x="830" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>PhD</b><small>now</small><i>EarP · sulfatases · PI</i></span></button><button type="button" class="pt exp down" data-dlg="d-next" data-x="955" aria-haspopup="dialog"><span class="dot"></span><span class="ptl"><b>Industry R&amp;D</b><small>next</small><i>available</i></span></button>
   </div>
-  <div class="pubs"><button type="button" class="pcard acs" data-dlg="d-acs" aria-haspopup="dialog"><span class="yr">2025</span><span class="hook">How a cancer-related enzyme breaks down GTP</span><span class="jr">ACS Catalysis<em>First author</em></span></button><button type="button" class="pcard dalton" data-dlg="d-dalton" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">The Penetration Index</span><span class="jr">Dalton Transactions<em>First author</em></span></button><button type="button" class="pcard joc" data-dlg="d-joc" aria-haspopup="dialog"><span class="yr">2024</span><span class="hook">Fluorinated spirocyclic scaffolds</span><span class="jr">Journal of Organic Chemistry<em>Co-author</em></span></button><button type="button" class="pcard jms" data-dlg="d-jms" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">Strong nonlinear light absorption</span><span class="jr">Journal of Molecular Structure<em>Co-author</em></span></button></div>
+  <div class="pubs"><button type="button" class="pcard joc" data-dlg="d-joc" aria-haspopup="dialog"><span class="yr">2024</span><span class="hook">Fluorinated spirocyclic scaffolds</span><span class="jr">Journal of Organic Chemistry<em>Co-author</em></span></button><button type="button" class="pcard acs" data-dlg="d-acs" aria-haspopup="dialog"><span class="yr">2025</span><span class="hook">How a cancer-related enzyme breaks down GTP</span><span class="jr">ACS Catalysis<em>First author</em></span></button><button type="button" class="pcard dalton" data-dlg="d-dalton" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">The Penetration Index</span><span class="jr">Dalton Transactions<em>First author</em></span></button><button type="button" class="pcard jms" data-dlg="d-jms" aria-haspopup="dialog"><span class="yr">2026</span><span class="hook">Strong nonlinear light absorption</span><span class="jr">Journal of Molecular Structure<em>Co-author</em></span></button></div>
+  <p class="pipeline"><b>In the pipeline:</b> EarP mechanism (submitted) · PI-GNN · sulfatase ML/MM. <a href="https://orcid.org/0009-0001-1492-9924" target="_blank" rel="noopener">ORCID</a> · <a href="https://scholar.google.com/citations?user=f9DFzqwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
 </section>
 
 <section id="skills" class="sec" aria-labelledby="skills-h">
   <h2 id="skills-h">My periodic table</h2>
-  <div class="legend" role="group" aria-label="Highlight a category"><button type="button" class="leg c0" data-c="0" aria-pressed="false">Simulation</button><button type="button" class="leg c1" data-c="1" aria-pressed="false">ML &amp; cheminformatics</button><button type="button" class="leg c2" data-c="2" aria-pressed="false">AI-assisted</button><button type="button" class="leg c3" data-c="3" aria-pressed="false">Software</button><button type="button" class="leg c4" data-c="4" aria-pressed="false">Infrastructure</button></div>
-  <ul class="ptable"><li class="el c0" data-c="0"><small>1</small><b>Df</b><span>DFT</span></li><li class="el c0" data-c="0"><small>2</small><b>Qm</b><span>QM/MM</span></li><li class="el c0" data-c="0"><small>3</small><b>Qd</b><span>QM/MM/MD</span></li><li class="el c0" data-c="0"><small>4</small><b>Mo</b><span>Molecular dynamics</span></li><li class="el c0" data-c="0"><small>5</small><b>Me</b><span>Metadynamics</span></li><li class="el c0" data-c="0"><small>6</small><b>El</b><span>ELF analysis</span></li><li class="el c0" data-c="0"><small>7</small><b>Ga</b><span>Gaussian</span></li><li class="el c0" data-c="0"><small>8</small><b>Or</b><span>ORCA</span></li><li class="el c0" data-c="0"><small>9</small><b>Qc</b><span>Q-Chem</span></li><li class="el c0" data-c="0"><small>10</small><b>Am</b><span>AMBER</span></li><li class="el c0" data-c="0"><small>11</small><b>Cp</b><span>CP2K</span></li><li class="el c0" data-c="0"><small>12</small><b>Af</b><span>AlphaFold</span></li><li class="el c0" data-c="0"><small>13</small><b>Dm</b><span>DMRG / CASSCF</span></li><li class="el c0" data-c="0"><small>14</small><b>Qu</b><span>Quantum resource estimation</span></li><li class="el c1" data-c="1"><small>15</small><b>Pt</b><span>PyTorch</span></li><li class="el c1" data-c="1"><small>16</small><b>Gr</b><span>Graph neural networks</span></li><li class="el c1" data-c="1"><small>17</small><b>Ro</b><span>ROBERT</span></li><li class="el c1" data-c="1"><small>18</small><b>Md</b><span>Model validation</span></li><li class="el c1" data-c="1"><small>19</small><b>Rd</b><span>RDKit</span></li><li class="el c1" data-c="1"><small>20</small><b>Ce</b><span>ChEMBL</span></li><li class="el c1" data-c="1"><small>21</small><b>Vi</b><span>Virtual screening</span></li><li class="el c1" data-c="1"><small>22</small><b>Ad</b><span>AutoDock Vina</span></li><li class="el c1" data-c="1"><small>23</small><b>Pc</b><span>PubChem</span></li><li class="el c1" data-c="1"><small>24</small><b>Pd</b><span>PDB</span></li><li class="el c1" data-c="1"><small>25</small><b>Up</b><span>UniProt</span></li><li class="el c1" data-c="1"><small>26</small><b>Bd</b><span>BindingDB</span></li><li class="el c2" data-c="2"><small>27</small><b>Cc</b><span>Claude Code</span></li><li class="el c2" data-c="2"><small>28</small><b>An</b><span>Antigravity</span></li><li class="el c2" data-c="2"><small>29</small><b>Cu</b><span>Custom skills &amp; subagents</span></li><li class="el c2" data-c="2"><small>30</small><b>Mc</b><span>MCP servers</span></li><li class="el c2" data-c="2"><small>31</small><b>Ag</b><span>Agent evaluation</span></li><li class="el c2" data-c="2"><small>32</small><b>Ai</b><span>AI code review</span></li><li class="el c3" data-c="3"><small>33</small><b>Py</b><span>Python</span></li><li class="el c3" data-c="3"><small>34</small><b>Fo</b><span>Fortran</span></li><li class="el c3" data-c="3"><small>35</small><b>Np</b><span>NumPy / SciPy</span></li><li class="el c3" data-c="3"><small>36</small><b>Pa</b><span>Pandas</span></li><li class="el c3" data-c="3"><small>37</small><b>Ma</b><span>MDAnalysis</span></li><li class="el c3" data-c="3"><small>38</small><b>Ci</b><span>pytest / CI</span></li><li class="el c3" data-c="3"><small>39</small><b>Wp</b><span>Web apps (Panel, Mol*)</span></li><li class="el c3" data-c="3"><small>40</small><b>Cl</b><span>CLI design</span></li><li class="el c3" data-c="3"><small>41</small><b>Da</b><span>Data pipelines</span></li><li class="el c3" data-c="3"><small>42</small><b>Vs</b><span>Visualization</span></li><li class="el c3" data-c="3"><small>43</small><b>Gg</b><span>Git / GitHub</span></li><li class="el c4" data-c="4"><small>44</small><b>Li</b><span>Linux</span></li><li class="el c4" data-c="4"><small>45</small><b>Hp</b><span>HPC / SLURM</span></li><li class="el c4" data-c="4"><small>46</small><b>Do</b><span>Docker</span></li><li class="el c4" data-c="4"><small>47</small><b>Gh</b><span>GitHub Actions</span></li><li class="el c4" data-c="4"><small>48</small><b>Sc</b><span>Self-hosting (Cloudflare Tunnel)</span></li></ul>
+  <div class="legend" role="group" aria-label="Highlight a category"><button type="button" class="leg c0" data-c="0" aria-pressed="false">Simulation</button><button type="button" class="leg c1" data-c="1" aria-pressed="false">ML &amp; cheminformatics</button><button type="button" class="leg c2" data-c="2" aria-pressed="false">AI-assisted</button><button type="button" class="leg c3" data-c="3" aria-pressed="false">Software</button><button type="button" class="leg c4" data-c="4" aria-pressed="false">Infrastructure</button><span class="core-key"><i></i> core skill</span></div>
+  <ul class="ptable"><li class="el c0 core" data-c="0"><small>1</small><b>Df</b><span>DFT</span></li><li class="el c0 core" data-c="0"><small>2</small><b>Qm</b><span>QM/MM</span></li><li class="el c0" data-c="0"><small>3</small><b>Qd</b><span>QM/MM/MD</span></li><li class="el c0 core" data-c="0"><small>4</small><b>Mo</b><span>Molecular dynamics</span></li><li class="el c0 core" data-c="0"><small>5</small><b>Me</b><span>Metadynamics</span></li><li class="el c0" data-c="0"><small>6</small><b>El</b><span>ELF analysis</span></li><li class="el c0 core" data-c="0"><small>7</small><b>Ga</b><span>Gaussian</span></li><li class="el c0" data-c="0"><small>8</small><b>Or</b><span>ORCA</span></li><li class="el c0" data-c="0"><small>9</small><b>Qc</b><span>Q-Chem</span></li><li class="el c0 core" data-c="0"><small>10</small><b>Am</b><span>AMBER</span></li><li class="el c0" data-c="0"><small>11</small><b>Cp</b><span>CP2K</span></li><li class="el c0" data-c="0"><small>12</small><b>Xt</b><span>xTB</span></li><li class="el c0" data-c="0"><small>13</small><b>Db</b><span>DFTB3 / DPRc (ML/MM)</span></li><li class="el c0" data-c="0"><small>14</small><b>Lp</b><span>Ligand parametrisation (GAFF, RESP)</span></li><li class="el c0" data-c="0"><small>15</small><b>Pk</b><span>Protonation (PROPKA, H++)</span></li><li class="el c0" data-c="0"><small>16</small><b>Af</b><span>AlphaFold</span></li><li class="el c0" data-c="0"><small>17</small><b>Vm</b><span>VMD · PyMOL · ChimeraX</span></li><li class="el c0" data-c="0"><small>18</small><b>Dm</b><span>DMRG / CASSCF</span></li><li class="el c0" data-c="0"><small>19</small><b>Qu</b><span>Quantum resource estimation</span></li><li class="el c1 core" data-c="1"><small>20</small><b>Pt</b><span>PyTorch</span></li><li class="el c1" data-c="1"><small>21</small><b>Gr</b><span>Graph neural networks</span></li><li class="el c1" data-c="1"><small>22</small><b>Ro</b><span>ROBERT</span></li><li class="el c1" data-c="1"><small>23</small><b>Md</b><span>Model validation</span></li><li class="el c1 core" data-c="1"><small>24</small><b>Rd</b><span>RDKit</span></li><li class="el c1" data-c="1"><small>25</small><b>Ce</b><span>ChEMBL</span></li><li class="el c1" data-c="1"><small>26</small><b>Vi</b><span>Virtual screening</span></li><li class="el c1" data-c="1"><small>27</small><b>Ad</b><span>AutoDock Vina</span></li><li class="el c1" data-c="1"><small>28</small><b>Pc</b><span>PubChem</span></li><li class="el c1" data-c="1"><small>29</small><b>Pd</b><span>PDB</span></li><li class="el c1" data-c="1"><small>30</small><b>Up</b><span>UniProt</span></li><li class="el c1" data-c="1"><small>31</small><b>Bd</b><span>BindingDB</span></li><li class="el c2" data-c="2"><small>32</small><b>Cc</b><span>Claude Code</span></li><li class="el c2" data-c="2"><small>33</small><b>An</b><span>Antigravity</span></li><li class="el c2" data-c="2"><small>34</small><b>Cu</b><span>Custom skills &amp; subagents</span></li><li class="el c2" data-c="2"><small>35</small><b>Mc</b><span>MCP servers</span></li><li class="el c2" data-c="2"><small>36</small><b>Ag</b><span>Agent evaluation</span></li><li class="el c2" data-c="2"><small>37</small><b>Ai</b><span>AI code review</span></li><li class="el c3 core" data-c="3"><small>38</small><b>Py</b><span>Python</span></li><li class="el c3" data-c="3"><small>39</small><b>Fo</b><span>Fortran</span></li><li class="el c3" data-c="3"><small>40</small><b>Np</b><span>NumPy / SciPy</span></li><li class="el c3" data-c="3"><small>41</small><b>Pa</b><span>Pandas</span></li><li class="el c3" data-c="3"><small>42</small><b>Ma</b><span>MDAnalysis</span></li><li class="el c3" data-c="3"><small>43</small><b>Ci</b><span>pytest / CI</span></li><li class="el c3" data-c="3"><small>44</small><b>Wp</b><span>Web apps (Panel, Mol*)</span></li><li class="el c3" data-c="3"><small>45</small><b>Cl</b><span>CLI design</span></li><li class="el c3" data-c="3"><small>46</small><b>Da</b><span>Data pipelines</span></li><li class="el c3" data-c="3"><small>47</small><b>Vs</b><span>Visualization</span></li><li class="el c3" data-c="3"><small>48</small><b>Gg</b><span>Git / GitHub</span></li><li class="el c4" data-c="4"><small>49</small><b>Li</b><span>Linux</span></li><li class="el c4 core" data-c="4"><small>50</small><b>Hp</b><span>HPC / SLURM</span></li><li class="el c4" data-c="4"><small>51</small><b>Gp</b><span>GPU / MPI</span></li><li class="el c4" data-c="4"><small>52</small><b>Do</b><span>Docker</span></li><li class="el c4" data-c="4"><small>53</small><b>Gh</b><span>GitHub Actions</span></li><li class="el c4" data-c="4"><small>54</small><b>Sc</b><span>Self-hosting (Cloudflare Tunnel)</span></li></ul>
 </section>
 
 <section id="about" class="sec about" aria-labelledby="about-h">
   <img src="portrait_crop.jpg" alt="Jorge Pardos Blasco" width="700" height="836" loading="lazy">
   <div>
     <h2 id="about-h">Chemistry first, code as a tool.</h2>
-    <ul class="headed"><li>Applied ML for chemistry &amp; materials</li><li>Quantum computing for simulation</li><li>Industrial R&amp;D: research that ships as a product</li></ul>
+    <ul class="headed"><li>Drug discovery &amp; health: mechanisms that inform design</li><li>Applied ML for chemistry</li><li>Quantum computing for simulation</li><li>Industrial R&amp;D: research that ships as a product</li></ul>
     <dl class="facts">
           <div><dt>Based in</dt><dd>Zaragoza, ES</dd></div>
-          <div><dt>Status</dt><dd>PhD, final stage</dd></div>
-          <div><dt>Papers</dt><dd>4 published</dd></div>
+          <div><dt>Status</dt><dd>PhD, final stage · available</dd></div>
+          <div><dt>Papers</dt><dd>4 published, 3 in the pipeline</dd></div>
           <div><dt>Languages</dt><dd>ES, EN, FR</dd></div>
+          <div><dt>Also studying</dt><dd>MSc Teaching · R&amp;D management</dd></div>
         </dl>
+    <div class="beyond"><span>Beyond the lab</span><ul><li>🏀 Basketball</li><li>🍳 Cooking</li><li>🥾 Hiking</li><li>🎲 Board games</li><li>🎮 Video games</li></ul></div>
     <button type="button" class="btn btn-solid" data-dlg="d-about" aria-haspopup="dialog">Read more about me</button>
   </div>
 </section>
@@ -119,6 +164,8 @@
       <ul class="plain">
         <li><a href="https://www.linkedin.com/in/jorge-pardos-blasco-253a6a20b" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/JorgePardos" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0001-1492-9924" target="_blank" rel="noopener">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=f9DFzqwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
       </ul>
     </div>
   </div>
@@ -215,7 +262,7 @@
           </div></dialog>
 <dialog class="dlg" id="d-msc" aria-labelledby="d-msc-t"><div class="dlg-head"><h3 id="d-msc-t">Erasmus Mundus MSc</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2021 &ndash; 2023</p>
             <h3>Erasmus Mundus MSc Researcher</h3>
-            <p class="where">Universidad de Valencia / Universidad Aut&oacute;noma de Madrid</p>
+            <p class="where">Erasmus Mundus scholarship · Universidad de Valencia / Universidad Aut&oacute;noma de Madrid</p>
             <ul>
               <li>Master's thesis: resolved a long-standing mechanistic controversy for GTP hydrolysis by RhoA (a Ras-superfamily GTPase implicated in breast, colon and lung cancers, and an active target for small-molecule inhibitor design) using QM/MM free-energy calculations.</li>
               <li>Identified glutamine tautomerism as the rate-limiting proton-transfer step, matching the experimental rate constant and reconciling several competing mechanistic proposals from the literature; published in ACS Catalysis.</li>
@@ -241,25 +288,13 @@
             <h3><a class="pub-title" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener">Synthesis, characterization, computational study and nonlinear absorption properties of 4-(2-aminomethyl)pyridinium dipicrate</a></h3>
             <p>An organic salt with strong nonlinear light absorption, of interest for laser protection, explained through its electronic structure.</p>
             <p class="cite">Sultana, S. <em>et al.</em> (incl. Pardos, J.) &middot; Journal of Molecular Structure &middot; 2026, 1359, 145493</p>
-          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener">Read the paper</a></div><aside class="note-box">
-        <svg viewBox="0 0 120 110" role="img" aria-label="Energy level diagram of a filled HOMO and an empty LUMO separated by a small gap">
-          <line x1="15" y1="85" x2="70" y2="85" stroke="var(--n)" stroke-width="3"/>
-          <circle cx="34" cy="85" r="3" fill="var(--n)"/><circle cx="51" cy="85" r="3" fill="var(--n)"/>
-          <line x1="15" y1="28" x2="70" y2="28" stroke="var(--graphite)" stroke-width="2" stroke-dasharray="4 3"/>
-          <line x1="90" y1="82" x2="90" y2="31" stroke="var(--graphite)" stroke-width="1"/>
-          <path d="M90,82 L86,74 M90,82 L94,74 M90,31 L86,39 M90,31 L94,39" stroke="var(--graphite)" stroke-width="1" fill="none"/>
-          <g font-family="Schibsted Grotesk, sans-serif" font-size="10" fill="var(--graphite)"><text x="15" y="102">HOMO</text><text x="15" y="18">LUMO</text><text x="97" y="60">gap</text></g>
-        </svg>
-        <div>
-          <h3 class="minor">Electronic structure and function</h3>
-          <p>In the <em>J. Mol. Struct.</em> paper above, we computed how a small HOMO&ndash;LUMO gap and high hyperpolarizability in an organic salt translate into a strong third-order nonlinear optical response; the same kind of electronic-structure&rarr;function link that shows up in catalyst design and drug-target binding.</p>
-        </div>
-      </aside></div></dialog>
+          <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1016/j.molstruc.2026.145493" target="_blank" rel="noopener">Read the paper</a></div></div></dialog>
 <dialog class="dlg" id="d-phd" aria-labelledby="d-phd-t"><div class="dlg-head"><h3 id="d-phd-t">PhD, final stage</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">2023 &ndash; Present</p>
             <h3>PhD Researcher, Computational Chemistry</h3>
             <p class="where">Universidad de Zaragoza</p>
             <ul>
-              <li>Elucidating the catalytic mechanism of EarP, a bacterial enzyme with no human counterpart that modifies elongation factor EF-P (a modification linked to virulence and antibiotic resistance in pathogens such as <em>Pseudomonas aeruginosa</em>), studied here as a potential selective antibacterial target. Used QM/MM, molecular dynamics and metadynamics, cross-validated against experimental mutagenesis data.</li>
+              <li>Elucidating the catalytic mechanism of EarP, a bacterial enzyme with no human counterpart that modifies elongation factor EF-P (a modification linked to virulence and antibiotic resistance in pathogens such as <em>Pseudomonas aeruginosa</em>), studied here as a potential selective antibacterial target. Used QM/MM, molecular dynamics and metadynamics, cross-validated against experimental mutagenesis data; manuscript submitted.</li>
+              <li>Building a machine-learned correction (DPRc) that brings DFTB3 to DFT quality, to run QM/MM free-energy simulations of a sulfatase at semi-empirical cost.</li>
               <li>Developed the Penetration Index, a geometrical bonding descriptor correlating with independently computed covalency descriptors (a cheaper proxy for bonding character than the energy-decomposition methods it was validated against); published in Dalton Transactions.</li>
               <li>Investigated organic and inorganic reaction mechanisms and catalytic systems with DFT and QM/MM as part of multidisciplinary, international collaborations, including relating a molecule's electronic structure (HOMO&ndash;LUMO gap, hyperpolarizability) to its physical function, from catalytic activity to the nonlinear optical response of a laser-protection material.</li>
               <li>Replaced ad-hoc analysis scripts with reusable Python packages and automated workflows for multiscale simulations on Linux/HPC infrastructure.</li>
@@ -267,7 +302,7 @@
           </div></dialog>
 <dialog class="dlg" id="d-next" aria-labelledby="d-next-t"><div class="dlg-head"><h3 id="d-next-t">Industry R&amp;D</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p class="when">Where I'm headed</p><h3>Industry R&amp;D: research that ships as a product</h3><p>That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next.</p></div></dialog>
 <dialog class="dlg" id="d-about" aria-labelledby="d-about-t"><div class="dlg-head"><h3 id="d-about-t">Chemistry first, code as a tool.</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><p>Computational chemist finishing a PhD, making the jump to an industry R&amp;D role. I use quantum chemistry and molecular simulation (QM/MM, DFT, molecular dynamics, metadynamics) to explain how enzymes and catalysts work and connect a molecule's structure to what it actually does, then use Python to turn that into results other people can use.</p>
-        <p>That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next. Along the way I build software that makes these methods usable by others, <a href="#projects">two of them with live demos</a>.</p><h4>Beyond the lab</h4><p class="hobbies">Basketball, cooking, hiking, board games and video games.</p><figure class="qmmm">
+        <p>That combination, mechanistic insight plus the code to test it, is what I want to bring to an industry R&amp;D team next. Along the way I build software that makes these methods usable by others, <a href="#work">two of them with live demos</a>.</p><p>Alongside the PhD I am completing an MSc in Secondary Education Teaching (Universidad de Zaragoza) and a university expert course in R&amp;D&amp;I management, which includes an industry placement in early 2027.</p><figure class="qmmm">
           <svg viewBox="0 0 300 178" role="img" aria-label="A small quantum-mechanical core of bonded atoms at the center, enclosed by a dashed QM/MM boundary and surrounded by a looser shell of classical environment atoms">
             <circle cx="150" cy="90" r="68" fill="none" stroke="var(--graphite)" stroke-width="1" stroke-dasharray="2,4" opacity="0.6"/>
             <g fill="var(--graphite)" opacity="0.7">
@@ -284,13 +319,60 @@
 <dialog class="dlg" id="d-how" aria-labelledby="d-how-t"><div class="dlg-head"><h3 id="d-how-t">How I build software</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><div class="how-grid">
           <div><h4>AI-assisted, human-directed</h4><p>I build with Claude Code and Antigravity, with my own skills and subagents for recurring tasks. The AI writes much of the code; the scientific design and the call on what is correct are mine.</p></div>
           <div><h4>Checked against real chemistry</h4><p>Results are compared with published data and reference calculations, and every tool states its assumptions and which outputs are still experimental.</p></div>
-          <div><h4>Tested and reproducible</h4><p>Inputs are validated before anything runs, and automated tests run on every change across Windows, macOS and Linux.</p></div>
+          <div><h4>Tested and reproducible</h4><p>Inputs are validated before anything runs. In pidex and hitlens, automated tests run on every change (pidex across Windows, macOS and Linux).</p></div>
           <div><h4>Reviewed before it ships</h4><p>In larger projects like pidex, each milestone gets an independent code review, and I sign it off only once the findings are fixed.</p></div>
         </div></div></dialog>
 <dialog class="dlg" id="d-small" aria-labelledby="d-small-t"><div class="dlg-head"><h3 id="d-small-t">Smaller tools</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body"><ul class="small-tools">
         <li><b>frame_extractor</b> <span class="stack-inline">MDAnalysis, ParmEd</span><br>Pulls specific frames or ranges out of MD trajectories, replicating a common AMBER workflow.</li>
         <li><b>SugarPuckering</b> <span class="status status-wip">in progress</span> <span class="stack-inline">mdtraj</span><br>Tracks the 3D shape of sugar rings across structures and simulations, with the specialised plots this analysis needs.</li>
       </ul></div></dialog>
+
+<dialog class="dlg" id="dlg-rhoa" aria-labelledby="dlg-rhoa-t">
+  <div class="dlg-head"><h3 id="dlg-rhoa-t">RhoA: how GTP is hydrolysed</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The question</h4>
+    <p>RhoA is a Ras-superfamily GTPase implicated in breast, colon and lung cancers and an active target for small-molecule inhibitor design. Several competing proposals existed for how its active site hydrolyses GTP, and for the role of the catalytic glutamine.</p>
+    <h4>What I did</h4>
+    <p>Mapped the reaction with QM/MM free-energy calculations, putting the competing mechanisms on the same footing. This was my Erasmus Mundus master's project (Valencia / Madrid).</p>
+    <h4>Result</h4>
+    <ul>
+      <li>Glutamine tautomerism is the rate-limiting proton-transfer step.</li>
+      <li>The computed barrier matches the experimental rate constant and reconciles the earlier proposals.</li>
+    </ul>
+    <div class="dlg-links"><a class="btn btn-solid" href="https://doi.org/10.1021/acscatal.5c00719" target="_blank" rel="noopener">Read the paper (ACS Catalysis, first author)</a></div>
+  </div>
+</dialog>
+<dialog class="dlg" id="dlg-earp" aria-labelledby="dlg-earp-t">
+  <div class="dlg-head"><h3 id="dlg-earp-t">EarP: glycosylating an arginine</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The question</h4>
+    <p>EarP attaches a rhamnose sugar to an arginine of elongation factor EF-P, a modification linked to virulence and antibiotic resistance in pathogens such as <em>Pseudomonas aeruginosa</em>. Humans have no counterpart, which makes the enzyme a candidate for selective antibacterials. Arginine is a poor nucleophile, so the mechanism is not obvious.</p>
+    <h4>Approach</h4>
+    <ul>
+      <li>Molecular dynamics of the Michaelis complex of the <em>Neisseria meningitidis</em> enzyme.</li>
+      <li>QM/MM and metadynamics free-energy simulations along the reaction coordinate.</li>
+      <li>Electronic-structure analysis of the bonding along the path (ELF, QTAIM and the Penetration Index).</li>
+      <li>Cross-validation against mutagenesis data from an experimental group, including the D20E variant.</li>
+    </ul>
+    <h4>Status</h4>
+    <p>Manuscript submitted; results are not shown here until it is published.</p>
+  </div>
+</dialog>
+<dialog class="dlg" id="dlg-sulf" aria-labelledby="dlg-sulf-t">
+  <div class="dlg-head"><h3 id="dlg-sulf-t">Sulfatases: DFT quality at semi-empirical cost</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-body">
+    <h4>The problem</h4>
+    <p>Free-energy simulations of an enzymatic reaction need thousands of QM/MM energy evaluations. DFT is accurate but too slow at that scale; the semi-empirical DFTB3 is fast enough but not accurate enough for the barriers that matter.</p>
+    <h4>Approach</h4>
+    <ul>
+      <li>Own Slater&ndash;Koster parameter set for the elements in the active site.</li>
+      <li>A machine-learned correction (DPRc) trained on DFT reference energies, which pulls DFTB3 energies and forces towards DFT inside the reactive region.</li>
+      <li>The corrected potential then drives QM/MM free-energy sampling of the mechanism.</li>
+    </ul>
+    <h4>Status</h4>
+    <p>Research in progress; part of my PhD thesis. No mechanistic results shown here yet.</p>
+  </div>
+</dialog>
 
 <script src="hero.js"></script>
 <script src="app.js"></script>
