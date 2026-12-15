@@ -96,8 +96,8 @@
 </article>
 <article class="card white w5" data-anim data-tags="ml software">
   <div class="visual"><div class="v-gnn"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="edges"><path d="M40 50 110 30 180 70 150 150 70 160 40 50 110 100 180 70M110 30v70l40 50M70 160l40-60"/></g><g class="nodes"><circle cx="40" cy="50" r="16"/><circle cx="110" cy="30" r="13"/><circle cx="180" cy="70" r="18"/><circle cx="150" cy="150" r="14"/><circle cx="70" cy="160" r="17"/><circle cx="110" cy="100" r="22"/></g></svg>
-<div class="bars" role="img" aria-label="Mean absolute error: 4.01 kcal/mol with distance, 3.49 with the Penetration Index"><div><b>4.01</b><i style="--h:100%"></i><span>distance</span></div><div class="win"><b>3.49</b><i style="--h:87%"></i><span>Penetration Index</span></div><p>MAE, kcal/mol</p></div></div></div>
-  <div class="cap"><span class="tag">Machine learning</span><h3>PI-GNN</h3><p>Does a physics-based descriptor help a neural network?</p>
+<div class="bars" role="img" aria-label="Mean absolute error on element pairs absent from training: 1.94 kcal/mol with a standardized distance, 1.62 with the Penetration Index"><div><b>1.94</b><i style="--h:100%"></i><span>standardized distance</span></div><div class="win"><b>1.62</b><i style="--h:84%"></i><span>Penetration Index</span></div><p>MAE on unseen element pairs, kcal/mol</p></div></div></div>
+  <div class="cap"><span class="tag">Machine learning · manuscript in prep.</span><h3>PI-GNN</h3><p>When does a chemical distance scale help a neural network?</p>
   <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener" aria-label="GitHub: PI-GNN">GitHub</a><button type="button" class="btn" data-dlg="dlg-pignn" aria-haspopup="dialog" aria-label="More about PI-GNN">More</button></div></div>
 </article>
 <article class="card white w7" data-anim data-tags="drug">
@@ -201,15 +201,26 @@
   </div>
 </dialog>
 <dialog class="dlg" id="dlg-pignn" aria-labelledby="dlg-pignn-t">
-  <div class="dlg-head"><h3 id="dlg-pignn-t">PI-GNN</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
+  <div class="dlg-head"><h3 id="dlg-pignn-t">PI-GNN: the Penetration Index in a neural network</h3><button type="button" class="dlg-close" aria-label="Close">&times;</button></div>
   <div class="dlg-body">
     <h4>The question</h4>
-    <p>Does a physics-based descriptor, the Penetration Index behind pidex, help a graph neural network predict non-covalent interaction energies better than raw interatomic distances, especially on interaction types it has never seen?</p>
+    <p>Machine-learning models of non-covalent interactions usually take raw interatomic distances and have to learn from data how each element pair behaves. The Penetration Index places every contact on one chemical scale, from van der Waals contact (0) to a covalent bond (100), using only tabulated radii. Does that help a graph neural network predict σ-hole and hydrogen-bond energies, and where exactly?</p>
     <h4>What I did</h4>
-    <p>Trained a small PyTorch GNN on 1,170 DFT single-point energies across five interaction families (halogen, chalcogen, pnictogen, tetrel and hydrogen bonds), comparing the index and the distance as the edge feature. Testing left out one electrophile at a time, to measure generalisation to unseen cases.</p>
-    <h4>Result</h4>
-    <p>Mean absolute error of 3.49 kcal/mol with the index versus 4.01 kcal/mol with distance, with the index-based model better in 69&nbsp;% of the held-out tests.</p>
-    <figure class="dlg-fig"><img src="img/pignn_mae_by_family.png" alt="Bar chart of held-out test error by interaction family, distance versus Penetration Index" loading="lazy"><figcaption>Held-out test error by interaction family: distance only (grey) versus the Penetration Index only (blue).</figcaption></figure>
+    <ul>
+      <li>Computed 10,073 counterpoise-corrected ωB97X-D interaction energies: 56 electrophiles from five families (halogen, chalcogen, pnictogen, tetrel and hydrogen-bond donors), each with six probes on a distance × angle grid.</li>
+      <li>Built CutNet, a compact message-passing network (about 15k parameters, PyTorch) that sees only the elements and the intermolecular distances.</li>
+      <li>Compared the Penetration Index with raw, standardized and van der Waals-scaled distances and with radial-basis expansions, in three tests of increasing difficulty: random cross-validation, unseen electrophiles and unseen element pairs (CCSD(T)/CBS benchmark), always against a random-forest baseline.</li>
+    </ul>
+    <h4>Results</h4>
+    <ul>
+      <li>Unseen electrophiles: 1.14 kcal/mol mean absolute error, against 2.76 for the random forest (better in 52 of 56 electrophiles).</li>
+      <li>Unseen element pairs: 1.62 kcal/mol against CCSD(T)/CBS. Here the Penetration Index lowers the error of a standardized distance by 16% for total energies and by 29% for exchange-repulsion.</li>
+      <li>Recovers the well depths, equilibrium distances and angular profiles of unseen electrophiles, ranks electrophiles better than V<sub>S,max</sub> (Spearman ρ 0.92 vs 0.77) and reproduces the Cl &lt; Br &lt; I halogen-bond order in crystal dimers, in 0.5 ms per dimer.</li>
+    </ul>
+    <h4>Where it helps, and where it doesn't</h4>
+    <p>For element pairs the network has already seen, a well-scaled distance does just as well: most of the gain over raw distance is input scaling. The index pays off where the training data are thin. Hydrogen-bonded crystal dimers and cyclic dimers remain outside the model's domain.</p>
+    <figure class="dlg-fig"><img src="img/pignn_mae_protocols.png" alt="Bar charts of mean absolute error in three validation tests for a random forest, CutNet with a standardized distance and CutNet with the Penetration Index" loading="lazy"><figcaption>Mean absolute error in three tests of increasing difficulty: random forest (grey), CutNet with a standardized distance (blue) and with the Penetration Index (orange).</figcaption></figure>
+    <p class="muted">Manuscript in preparation with a collaborator.</p>
     <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/pi-gnn-noncovalent" target="_blank" rel="noopener">View on GitHub</a></div>
   </div>
 </dialog>

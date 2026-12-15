@@ -257,3 +257,5 @@ dialog.dlg::backdrop{background:rgb(20 24 38 / .65); backdrop-filter:blur(3px);}
 
 @media (max-width:1000px){ .w4{grid-column:span 12;} }
 @media (max-width:640px){ .eyebrow{font-size:13px;} .eyebrow span{display:none;} }
+
+.dlg-body .muted{color:var(--muted); font-size:14px; margin-top:12px;}
