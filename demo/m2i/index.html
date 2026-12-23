@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule2input · try it in your browser</title>
+<meta property="og:title" content="Molecule2input demo · Jorge Pardos Blasco"><meta property="og:image" content="https://jorgepardos.github.io/og.jpg"><meta property="og:url" content="https://jorgepardos.github.io/demo/m2i/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Draw a molecule and get a ready-to-run Gaussian or ORCA input file, in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700;62..125,900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../demo.css"><link rel="stylesheet" href="m2i.css">
+</head><body>
+<header class="top"><a class="back" href="../../index.html#m2i">← Jorge Pardos</a>
+<h1>Molecule2input, in your browser <span class="demo-sign">DEMO</span></h1><p class="lead">Draw a molecule, check what was understood and take the Gaussian or ORCA input with its 3D geometry.</p></header>
+<main>
+<section class="panel"><h2>Draw it</h2><div class="chips" id="examples" role="group" aria-label="Examples"></div>
+<div id="editor"></div>
+<form id="smform"><label for="smiles">Or type a SMILES</label><div class="line"><input type="text" id="smiles" autocomplete="off" spellcheck="false"><button>Use it</button></div></form>
+<p class="err" id="err" role="alert"></p></section>
+<section class="panel"><h2>Check it</h2><div class="view" id="view" role="img" aria-label="3D geometry of the molecule"></div>
+<dl id="facts"></dl><ul id="warn"></ul></section>
+<section class="panel wide"><div class="outhead"><h2>Take the input</h2><div class="chips" role="group" aria-label="Program"><button type="button" data-p="gaussian" aria-pressed="true">Gaussian</button><button type="button" data-p="orca" aria-pressed="false">ORCA</button><button type="button" data-p="xyz" aria-pressed="false">XYZ</button></div>
+<div class="chips"><button type="button" id="copy">Copy</button><button type="button" id="save" class="go">Download</button></div></div><pre id="out" tabindex="0"></pre></section>
+</main>
+<footer>A light version of Molecule2input that runs on this page; nothing you draw is sent anywhere. The <a href="https://github.com/JorgePardos/Molecule2input">full tool</a> also reads photos, ChemDraw files, crystal structures and metal complexes. Structure editor, stereochemistry and MMFF94 geometry: OpenChemLib. 3D viewer: 3Dmol.js.</footer>
+<script src="../lib/3Dmol-min.js"></script><script type="module" src="m2i.js"></script></body></html>

@@ -84,13 +84,13 @@
 <g class="a1"><circle cx="190" cy="125" r="100" class="vdw" stroke="#C58BE0"/><circle cx="190" cy="125" r="62" fill="url(#gI2)"/><text x="190" y="137">I</text></g>
 <g class="a2"><circle cx="340" cy="125" r="82" class="vdw" stroke="#8FA8FF"/><circle cx="340" cy="125" r="38" fill="url(#gN2)"/><text x="340" y="137">N</text></g>
 <rect x="90" y="250" width="340" height="12" rx="6" fill="#fff" opacity=".18"/><rect class="meter" x="90" y="250" width="340" height="12" rx="6" fill="#FF6FA5"/></svg></div>
-  <div class="cap"><span class="tag">Python package · web app</span><h3>pidex</h3><p>Measures how close two atoms are to forming a bond.</p>
-  <div class="row"><a class="btn btn-solid" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener" aria-label="Read the Penetration Index paper">Paper</a><button type="button" class="btn" data-dlg="dlg-pidex" aria-haspopup="dialog" aria-label="More about pidex">More</button></div></div>
+  <div class="cap"><span class="demo-sign">DEMO</span><span class="tag">Python package</span><h3>pidex</h3><p>Measures how close two atoms are to forming a bond.</p>
+  <div class="row"><a class="btn btn-solid" href="demo/pidex/" aria-label="Try it live: pidex">Try it live</a><button type="button" class="btn" data-dlg="dlg-pidex" aria-haspopup="dialog" aria-label="More about pidex">More</button></div></div>
 </article>
 <article class="card rasp w6" data-anim data-tags="software ml">
   <div class="visual"><div class="v-m2i" aria-hidden="true"><div class="sketch"><img src="img/m2i_drawn_molecule.png" alt=""><i></i></div><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h36M28 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="file"><em>.gjf / .inp</em><i style="--w:70%;--d:0.0s"></i><i style="--w:45%;--d:0.25s"></i><i style="--w:90%;--d:0.5s"></i><i style="--w:85%;--d:0.75s"></i><i style="--w:88%;--d:1.0s"></i><i style="--w:80%;--d:1.25s"></i><i style="--w:60%;--d:1.5s"></i></div></div></div>
-  <div class="cap"><span class="tag">Web app · open source</span><h3>Molecule2input</h3><p>From a sketch of a molecule to a ready-to-run input file.</p>
-  <div class="row"><a class="btn btn-solid" href="https://github.com/JorgePardos/Molecule2input" target="_blank" rel="noopener" aria-label="GitHub: Molecule2input">GitHub</a><button type="button" class="btn" data-dlg="dlg-m2i" aria-haspopup="dialog" aria-label="More about Molecule2input">More</button></div></div>
+  <div class="cap"><span class="demo-sign">DEMO</span><span class="tag">Open source</span><h3>Molecule2input</h3><p>From a sketch of a molecule to a ready-to-run input file.</p>
+  <div class="row"><a class="btn btn-solid" href="demo/m2i/" aria-label="Try it live: Molecule2input">Try it live</a><button type="button" class="btn" data-dlg="dlg-m2i" aria-haspopup="dialog" aria-label="More about Molecule2input">More</button></div></div>
 </article>
 <article class="card white w6" data-anim data-tags="ml software">
   <div class="visual"><div class="v-gnn"><svg class="dimer" viewBox="0 0 250 230" aria-hidden="true"><g class="edges"><path d="M88 115H168"/><path d="M34 115C70 40 140 40 176 108"/><path d="M96 100L214 52M96 115L222 118M96 130L206 178"/></g>
@@ -224,7 +224,7 @@
     <h4>Status</h4>
     <p>Paper in preparation; the code goes public on submission.</p>
     <figure class="dlg-fig"><img src="img/pidex_same_distance.png" alt="Two-panel chart of the Penetration Index for several element pairs at the same distance" loading="lazy"><figcaption>Same distance, different contact: at 2.5&nbsp;&Aring; the index goes from about 10&nbsp;% for O&ndash;H to 75&nbsp;% for I&ndash;N (a), and the distance that means &ldquo;van der Waals contact&rdquo; or &ldquo;bond&rdquo; changes with the element pair (b).</figcaption></figure>
-    <div class="dlg-links"><a class="btn" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Read the paper</a></div>
+    <div class="dlg-links"><a class="btn btn-primary" href="demo/pidex/">Try the browser version</a><a class="btn" href="https://doi.org/10.1039/D5DT02699G" target="_blank" rel="noopener">Read the paper</a></div>
   </div>
 </dialog>
 <dialog class="dlg" id="dlg-m2i" aria-labelledby="dlg-m2i-t">
@@ -237,7 +237,7 @@
     <h4>How it is built</h4>
     <ul><li>A pretrained image-to-structure model (DECIMER, MolScribe) reads the picture.</li><li>Deterministic RDKit logic then handles stereochemistry (CIP), charge and spin assignment and 3D embedding.</li><li>An explicit human check sits at the one step where the model can be wrong, such as stereocentres: the model proposes, the chemist confirms.</li></ul>
     <figure class="dlg-fig"><img src="img/m2i_drawn_molecule.png" alt="Hand-drawn molecule with a stereocentre" loading="lazy"><figcaption>Example input: a drawn molecule with a stereocentre, the kind of detail the verification step is there to confirm.</figcaption></figure>
-    <div class="dlg-links"><a class="btn btn-primary" href="https://github.com/JorgePardos/Molecule2input" target="_blank" rel="noopener">View on GitHub</a></div>
+    <div class="dlg-links"><a class="btn btn-primary" href="demo/m2i/">Try the browser version</a><a class="btn" href="https://github.com/JorgePardos/Molecule2input" target="_blank" rel="noopener">View on GitHub</a></div>
   </div>
 </dialog>
 <dialog class="dlg" id="dlg-pignn" aria-labelledby="dlg-pignn-t">

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pidex · try it in your browser</title>
+<meta property="og:title" content="pidex demo · Jorge Pardos Blasco"><meta property="og:image" content="https://jorgepardos.github.io/og.jpg"><meta property="og:url" content="https://jorgepardos.github.io/demo/pidex/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Click two atoms and read their Penetration Index: 0 % is van der Waals contact, 100 % is a single bond.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700;62..125,900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../demo.css"><link rel="stylesheet" href="pidex.css">
+</head><body>
+<header class="top"><a class="back" href="../../index.html#pidex">← Jorge Pardos</a>
+<h1>pidex, in your browser <span class="demo-sign">DEMO</span></h1><p class="lead">Click two atoms. The Penetration Index says how far their contact has gone from just touching (0&nbsp;%) to a single bond (100&nbsp;%).</p></header>
+<main>
+<section class="panel"><div class="chips" id="examples" role="group" aria-label="Structure"></div>
+<div class="view" id="view" role="img" aria-label="3D structure; click two atoms to measure them"></div>
+<div id="path" hidden><label for="step">Move along the reaction</label><input type="range" id="step" min="0" max="16" value="0"></div>
+<p class="muted" id="note"></p>
+<p class="own"><label class="file">Open your own .xyz or .pdb<input type="file" id="file" accept=".xyz,.pdb"></label> <span class="muted">It stays on your computer.</span></p><p class="err" id="err" role="alert"></p></section>
+<section class="panel dark"><p id="pair" class="pair">Click two atoms</p><p class="big" id="pi" aria-live="polite">–</p>
+<div class="scale" aria-hidden="true"><i id="mark"></i></div><div class="ends"><span>0 % · contact</span><span>100 % · bond</span></div>
+<svg id="spheres" viewBox="0 0 460 210" role="img" aria-label="The two atoms drawn with their covalent and van der Waals radii"></svg>
+<p id="dist" class="dist"></p>
+<h2>Or pick the pair yourself</h2><div class="pick"><div><label for="ea">Atom 1</label><select id="ea"></select></div><div><label for="eb">Atom 2</label><select id="eb"></select></div></div>
+<label for="d">Distance: <output id="dout"></output></label><input type="range" id="d" min="0.7" max="4.5" step="0.01"></section>
+<section class="panel wide"><h2>Closest contacts in this structure</h2><div class="tbl"><table><thead><tr><th>Pair</th><th>Distance (Å)</th><th>Index (%)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<footer>A light version of pidex that runs on this page. The full package also handles MD trajectories, crystals and QM/MM paths. Index: <a href="https://doi.org/10.1039/D3SC02238B">Echeverría and Álvarez, Chem. Sci. 2023</a>. Tested further in <a href="https://doi.org/10.1039/D5DT02699G">Dalton Trans. 2026</a>. Radii: Cordero 2008 (covalent, sp² carbon) and Álvarez 2013 (van der Waals). 3D viewer: 3Dmol.js.</footer>
+<script src="../lib/3Dmol-min.js"></script><script src="data.js"></script><script src="pidex.js"></script></body></html>

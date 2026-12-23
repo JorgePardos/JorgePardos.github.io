@@ -1,0 +1,6 @@
+#editor{height:440px; margin:14px 0; border:2px solid #CBD0DC; border-radius:14px; overflow:hidden; background:#fff;}
+.line{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:4px;}
+dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 18px; margin:16px 0 0;} dt{color:#4A5163;} dd{margin:0; font-weight:700; overflow-wrap:anywhere;}
+#warn{margin:12px 0 0; padding:0; list-style:none;} #warn li{background:#FDE5B5; color:#5A3600; font-weight:600; border-radius:10px; padding:10px 14px; margin-top:8px;}
+.wide{grid-column:1/-1;} .outhead{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-bottom:14px;} .outhead h2{margin:0;} .outhead .chips:last-child{margin-left:auto;}
+@media (max-width:860px){#editor{height:400px;} .outhead .chips:last-child{margin-left:0;}}

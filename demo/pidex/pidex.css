@@ -1,0 +1,8 @@
+.view{margin:14px 0;} .own{margin-top:14px;}
+.pair{font-size:19px; font-weight:700;} .big{font:900 clamp(64px,9vw,104px)/1 'Archivo',sans-serif; font-stretch:115%; color:#FF6FA5; margin:6px 0 14px;}
+.scale{position:relative; height:16px; border-radius:8px; background:linear-gradient(90deg,#2F55D4,#7B35B5 50%,#FF6FA5);} .scale i{position:absolute; top:-6px; width:6px; height:28px; margin-left:-3px; border-radius:3px; background:#fff; left:0; transition:left .15s;}
+.ends{display:flex; justify-content:space-between; font-size:13px; margin:10px 0 4px; color:#CDD2DE;}
+#spheres{display:block; width:100%; height:auto;} #spheres text{fill:#fff; font:700 22px 'Instrument Sans',sans-serif; text-anchor:middle;}
+.dist{color:#CDD2DE; margin-bottom:22px; min-height:1.5em;} .pick{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
+.wide{grid-column:1/-1;} .tbl{overflow-x:auto;} table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;} th,td{text-align:left; padding:9px 8px; border-bottom:1px solid #CBD0DC;} th{font-size:13px; color:#4A5163;} tbody tr{cursor:pointer;} tbody tr:hover{background:#F6F7FA;}
+td button{min-height:36px; padding:4px 14px;}
