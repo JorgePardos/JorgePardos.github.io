@@ -50,6 +50,23 @@
     });
   });
 
+  /* ---------- casilla ampliada ---------- */
+  var big = document.getElementById('big-el'), nm = document.getElementById('pt-name'), lv = document.getElementById('pt-lv');
+  function show(e) {
+    big.className = e.className.replace(' on', '') + ' big-el'; big.children[0].textContent = e.children[0].textContent; big.children[1].textContent = e.children[1].textContent;
+    nm.textContent = e.children[2].textContent.replace('- ', ''); lv.textContent = e.dataset.l;
+  }
+  table.querySelectorAll('.el').forEach(function (e) { e.addEventListener('pointerenter', function () { show(e); }); e.addEventListener('click', function () { show(e); }); });
+  show(table.querySelector('.el'));
+
+  /* ---------- enlaces directos: #topic-ml filtra, #whichsite abre la ficha ---------- */
+  function fromHash() {
+    var k = location.hash.slice(1); if (!k) return;
+    if (k.indexOf('topic-') === 0) { var b = wfs.filter(function (o) { return 'topic-' + o.dataset.f === k; })[0]; if (b) { b.click(); document.getElementById('work').scrollIntoView(); } return; }
+    var d = document.getElementById('dlg-' + k); if (d && d.showModal && !d.open) d.showModal();
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+
   /* ---------- diálogos ---------- */
   document.querySelectorAll('[data-dlg]').forEach(function (b) {
     b.addEventListener('click', function () { var d = document.getElementById(b.dataset.dlg); if (d && d.showModal) d.showModal(); });
